@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Travells | Bus And Car Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🚌</span>
+            Sai Travells
+        </div>
+
+        <nav>
+            <a href="#booking">Book Ticket</a>
+            <a href="#seats">Seats</a>
+            <a href="#dashboard">Demo Dashboard</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Book Your Bus Ticket</h1>
+        <p>Travel between Dholpur and Jaipur with Sai Travells.</p>
+    </section>
+
+    <main>
+
+        <section class="card" id="booking">
+            <h2>Search Your Journey</h2>
+
+            <div class="route-grid">
+
+                <div>
+                    <label for="from">From</label>
+                    <select id="from"></select>
+                </div>
+
+                <button type="button" class="swap" id="swap">
+                    ⇄
+                </button>
+
+                <div>
+                    <label for="to">To</label>
+                    <select id="to"></select>
+                </div>
+
+            </div>
+
+            <button type="button" class="location-btn" id="locationBtn">
+                ◎ Use Current Location
+            </button>
+
+            <p id="locationStatus" class="small"></p>
+
+            <div class="two-grid">
+
+                <div>
+                    <label for="date">Journey Date</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div>
+                    <label for="passengers">Passengers</label>
+                    <select id="passengers">
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                        <option value="6">6 Passengers</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button" id="searchBtn" class="primary">
+                Search Buses
+            </button>
+            <p id="searchError" class="error"></p>
+        </section>
+
+        <section class="card hidden" id="results">
+
+            <h2>Available Bus</h2>
+
+            <div class="bus-info">
+                <div>
+                    <h3>Sai Travells Express</h3>
+                    <p id="routeText"></p>
+                    <p>Standard Seater · Demo Service</p>
+                    <p id="available"></p>
+                </div>
+
+                <div class="price">
+                    <strong id="fare">₹0</strong>
+                    <span>per passenger</span>
+                </div>
+            </div>
+
+            <button type="button" id="showSeats" class="primary">
+                Select Seats
+            </button>
+
+        </section>
+
+        <section class="card hidden" id="seats">
+
+            <h2>Choose Your Seats</h2>
+
+            <div class="legend">
+                <span><i class="green"></i> Available</span>
+                <span><i class="blue"></i> Selected</span>
+                <span><i class="gray"></i> Booked</span>
+            </div>
+
+            <div class="bus-layout">
+                <div class="bus-front">Front of Bus · Steering✇</div>
+                <div id="seatGrid"></div>
+            </div>
+
+            <div class="summary">
+                <p>Selected Seats: <strong id="selectedSeats">None</strong></p>
+                <p>Total Amount: <strong id="total">₹0</strong></p>
+            </div>
+
+            <p id="seatError" class="error"></p>
+
+            <button type="button" id="continueBtn" class="primary">
+                Continue to Booking
+            </button>
+
+        </section>
+
+        <section class="card hidden" id="details">
+
+            <h2>Passenger Details</h2>
+
+            <form id="bookingForm">
+
+                <label for="name">Passenger Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter full name" required>
+
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile"
+                    placeholder="Enter 10-digit number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                <label for="payment">Payment Method</label>
+                <select id="payment">
+                    <option value="Cash">Cash on Journey</option>
+                    <option value="UPI">UPI - Demo</option>
+                </select>
+
+                <p id="paymentInfo" class="small"></p>
+
+                <div class="summary">
+                    <p>Journey: <strong id="finalRoute"></strong></p>
+                    <p>Seats: <strong id="finalSeats"></strong></p>
+                    <p>Total: <strong id="finalTotal"></strong></p>
+                </div>
+
+                <button type="button" id="sendOtp" class="secondary">
+                    Generate Demo OTP
+                </button>
+
+                <p id="otpStatus" class="small"></p>
+
+                <label for="otp">Enter OTP</label>
+                <input type="text" id="otp"
+                    placeholder="Enter demo OTP"
+                    maxlength="6" inputmode="numeric" required>
+
+                <p id="bookingError" class="error"></p>
+
+                <button type="submit" class="primary">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="card hidden" id="ticket">
+
+            <h2>✓ Booking Confirmed</h2>
+            <div id="ticketDetails"></div>
+
+            <a id="whatsappBtn" class="whatsapp"
+                target="_blank" rel="noopener noreferrer">
+                Share Booking on WhatsApp
+            </a>
+
+            <button type="button" id="newBooking" class="secondary">
+                Book Another Ticket
+            </button>
+
+        </section>
+
+        <section class="card" id="dashboard">
+
+            <h2>Owner Dashboard</h2>
+            <p class="small">Local demo — bookings on this browser only.</p>
+
+            <div class="stats">
+                <div>
+                    <span>Total Bookings</span>
+                    <strong id="bookingCount">0</strong>
+                </div>
+
+                <div>
+                    <span>Seats Booked</span>
+                    <strong id="bookedCount">0</strong>
+                </div>
+
+                <div>
+                    <span>Booking Value</span>
+                    <strong id="bookingValue">₹0</strong>
+                </div>
+            </div>
+
+            <h3>Recent Bookings</h3>
+            <div id="bookingList"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© Sai Travells | Bus Booking System</p>
+    </footer>
+
+</body>
+</html>
