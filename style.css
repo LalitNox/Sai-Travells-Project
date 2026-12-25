@@ -1,3 +1,7 @@
+/* =====================================
+   1. RESET & COLOR THEME VARIABLES
+   ===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,13 +10,21 @@
 
 :root {
     --navy: #102747;
+    --navy-light: #1e4273;
     --blue: #1769d2;
+    --teal: #0f766e;
+    --teal-soft: #e6f7f5;
     --orange: #ff8a00;
+    --orange-dark: #e67c00;
     --light: #f2f5fa;
     --white: #ffffff;
     --text: #17243a;
+    --muted: #64748b;
     --border: #dce3ec;
-    --green: #d9f4e5;
+    --green: #15803d;
+    --green-soft: #d9f4e5;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
 }
 
 html {
@@ -20,115 +32,597 @@ html {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--light);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
 }
 
-header {
+h1, h2, h3, .logo-title, .price strong, .stats strong, .primary, .mode-tab, .nav-btn {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+/* =====================================
+   2. HEADER & NAVIGATION
+   ===================================== */
+
+.site-header {
     background: var(--navy);
     color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 7%;
+    padding: 14px 7%;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
 }
 
 .logo {
-    font-size: 26px;
-    font-weight: bold;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
 }
 
-.logo-icon {
-    font-size: 30px;
+.logo-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
 }
 
-nav {
+.logo-title {
+    display: block;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.logo-sub {
+    display: block;
+    font-size: 11px;
+    color: #b7cff5;
+    letter-spacing: 0.4px;
+}
+
+.main-nav {
     display: flex;
-    gap: 22px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 15px;
+.nav-btn {
+    background: transparent;
+    color: #dce9ff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
 }
 
-nav a:hover {
-    color: var(--orange);
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
 }
+
+.nav-btn.active {
+    background: var(--orange);
+    color: #162235;
+}
+
+/* =====================================
+   3. HERO & MODE TABS (Option 1)
+   ===================================== */
 
 .hero {
-    background: linear-gradient(120deg, #102747, #24599b);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(16, 39, 71, 0.72) 0%,
+            rgba(16, 39, 71, 0.42) 55%,
+            rgba(16, 39, 71, 0.78) 100%
+        ),
+        url("images/hero-bg.jpg") center 58% / cover no-repeat;
     color: white;
     text-align: center;
-    padding: 45px 20px 65px;
+    padding: 64px 20px 88px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .hero h1 {
     font-size: clamp(30px, 5vw, 48px);
-    margin-bottom: 8px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 12px;
 }
 
 .hero p {
-    color: #dce9ff;
-    font-size: 17px;
+    color: #eef4ff;
+    font-size: 16.5px;
+    font-weight: 500;
+    max-width: 580px;
+    margin: 0 auto 24px;
 }
 
+.mode-tabs {
+    display: inline-flex;
+    background: rgba(16, 39, 71, 0.62);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px;
+    border-radius: 999px;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-shadow: none;
+}
+
+.mode-tab {
+    background: transparent;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.mode-tab:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.mode-tab.active {
+    background: white;
+    color: var(--navy);
+}
+
+/* =====================================
+   4. MAIN LAYOUT & CARDS
+   ===================================== */
+
 main {
-    max-width: 1000px;
-    margin: -30px auto 30px;
+    width: 100%;
+    max-width: 980px;
+    margin: -34px auto 36px;
     padding: 0 18px;
+    flex: 1;
 }
 
 .card {
-    background: white;
+    background: var(--white);
     padding: 28px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 6px 22px rgba(16, 39, 71, 0.08);
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
     margin-bottom: 22px;
-    scroll-margin-top: 15px;
+    scroll-margin-top: 84px;
+    overflow: visible;
 }
 
 h2 {
     color: var(--navy);
-    font-size: 24px;
-    margin-bottom: 18px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
 }
 
 h3 {
-    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
 }
 
 label {
     display: block;
     font-weight: 600;
-    font-size: 14px;
-    margin: 14px 0 7px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 16px 0 7px;
+    color: #475569;
 }
 
 input, select {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 16px;
+    padding: 12px 14px;
+    border: 1.5px solid #dbe2ec;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
     color: var(--text);
-    background: white;
+    background: #f8fafc;
     min-height: 48px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input:hover, select:hover {
+    border-color: #b7c4d6;
+    background: #ffffff;
 }
 
 input:focus, select:focus {
-    outline: 2px solid #8db8f2;
+    outline: none;
+    background: #ffffff;
     border-color: var(--blue);
+    box-shadow: 0 0 0 3.5px rgba(23, 105, 210, 0.14);
+}
+
+.native-hidden {
+    display: none !important;
+}
+
+/* =====================================
+   4B. MODERN CUSTOM CITY DROPDOWN
+   ===================================== */
+
+.combo-wrap {
+    position: relative;
+}
+
+.combo-trigger {
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1.5px solid #dbe2ec;
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 15.5px;
+    font-weight: 600;
+    text-align: left;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.combo-trigger:hover {
+    background: #ffffff;
+    border-color: #b7c4d6;
+}
+
+.combo-wrap.open .combo-trigger {
+    background: #ffffff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3.5px rgba(23, 105, 210, 0.14);
+}
+
+.combo-trigger-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.combo-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+    flex-shrink: 0;
+}
+
+.combo-dot.to {
+    background: var(--orange);
+    box-shadow: 0 0 0 4px rgba(255, 138, 0, 0.18);
+}
+
+.combo-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.combo-value {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.combo-hint {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.2;
+}
+
+.combo-chevron {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.combo-wrap.open .combo-chevron {
+    transform: rotate(180deg);
+    color: var(--blue);
+}
+
+.combo-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #dbe2ec;
+    border-radius: 16px;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+    padding: 10px;
+    z-index: 60;
+    display: none;
+    animation: menuFadeIn 0.16s ease-out;
+}
+
+.combo-wrap.open .combo-menu {
+    display: block;
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.combo-search {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #f1f5f9;
+    border: 1px solid transparent;
+}
+
+.combo-search:focus {
+    background: #ffffff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(23, 105, 210, 0.12);
+}
+
+.combo-options {
+    max-height: 240px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.combo-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border-radius: 10px;
+    text-align: left;
+    transition: background 0.15s;
+}
+
+.combo-option:hover {
+    background: #f1f5f9;
+}
+
+.combo-option.selected {
+    background: #eaf2ff;
+}
+
+.combo-opt-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.combo-pin {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.combo-option.selected .combo-pin {
+    background: var(--blue);
+    color: white;
+}
+
+.combo-opt-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+}
+
+.combo-opt-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.combo-check {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    background: #dbeafe;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.combo-empty {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 14px 8px;
+}
+
+/* =====================================
+   4C. MODERN PASSENGER STEPPER & CHIPS
+   ===================================== */
+
+.search-bottom-grid {
+    align-items: start;
+}
+
+.pax-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pax-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1.5px solid #dbe2ec;
+    border-radius: 12px;
+    padding: 5px;
+    min-height: 48px;
+}
+
+.pax-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #dbe2ec;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.pax-btn:hover:not(:disabled) {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+}
+
+.pax-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pax-count {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pax-chips {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+}
+
+.pax-chip {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.15s;
+}
+
+.pax-chip:hover {
+    background: #e2e8f0;
+}
+
+.pax-chip.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+/* =====================================
+   4D. MODERN PAYMENT METHOD CARDS
+   ===================================== */
+
+.pay-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.pay-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #dbe2ec;
+    background: #f8fafc;
+    text-align: left;
+    transition: all 0.18s;
+}
+
+.pay-card:hover {
+    background: #ffffff;
+    border-color: #b7c4d6;
+}
+
+.pay-card.active {
+    background: #eff6ff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(23, 105, 210, 0.12);
+}
+
+.pay-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.pay-card strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.pay-card small {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
 }
 
 .route-grid {
@@ -144,6 +638,10 @@ input:focus, select:focus {
     gap: 16px;
 }
 
+/* =====================================
+   5. BUTTONS & STATUS MESSAGES
+   ===================================== */
+
 button {
     font-family: inherit;
     cursor: pointer;
@@ -155,86 +653,324 @@ button {
 .primary {
     width: 100%;
     background: var(--orange);
-    color: #18263a;
-    padding: 15px;
+    color: #162235;
+    padding: 14px;
     border-radius: 10px;
     margin-top: 18px;
-    font-size: 17px;
+    font-size: 16px;
+    transition: background 0.2s, transform 0.1s;
 }
 
 .primary:hover {
-    background: #ed7e00;
+    background: var(--orange-dark);
+}
+
+.primary:active {
+    transform: scale(0.99);
 }
 
 .secondary, .location-btn {
     background: #eaf2ff;
     color: var(--blue);
-    padding: 12px 16px;
+    padding: 10px 16px;
     border-radius: 9px;
     margin-top: 12px;
+    transition: background 0.2s;
+}
+
+.secondary:hover, .location-btn:hover {
+    background: #d8e8ff;
+}
+
+.outline-btn {
+    background: white;
+    color: var(--navy);
+    border: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    border-radius: 9px;
+    transition: background 0.2s;
+}
+
+.outline-btn:hover {
+    background: #f1f5f9;
+}
+
+.danger-btn {
+    background: var(--danger-soft);
+    color: var(--danger);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.danger-btn:hover {
+    background: #fecaca;
+}
+
+.small-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    margin-top: 0;
+    white-space: nowrap;
 }
 
 .swap {
     background: #eaf2ff;
     color: var(--blue);
-    height: 48px;
+    height: 46px;
+    width: 46px;
     border-radius: 50%;
-    font-size: 25px;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.swap:hover {
+    background: #d8e8ff;
 }
 
 .small {
     font-size: 13px;
-    color: #64748b;
-    margin-top: 7px;
+    color: var(--muted);
+    margin-top: 6px;
 }
 
 .error {
-    color: #b91c1c;
+    color: var(--danger);
     font-size: 14px;
     margin-top: 8px;
+    font-weight: 500;
+}
+
+.success {
+    color: var(--green);
+    font-size: 14px;
+    margin-top: 8px;
+    font-weight: 600;
 }
 
 .hidden {
     display: none !important;
 }
 
-.bus-info {
+/* =====================================
+   6. RESULTS & FILTER BAR (Option 2)
+   ===================================== */
+
+.results-header {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
-    background: #f5f8fd;
-    padding: 20px;
-    border-radius: 12px;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.filter-bar, .dash-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.filter-chip {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 13.5px;
     border: 1px solid var(--border);
+    transition: all 0.2s;
+}
+
+.filter-chip:hover {
+    background: #e2e8f0;
+}
+
+.filter-chip.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ride-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: 14px;
+    padding: 18px;
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.ride-card:hover {
+    box-shadow: 0 6px 16px rgba(16, 39, 71, 0.08);
+    transform: translateY(-1px);
+}
+
+.ride-card.car {
+    border-left-color: var(--teal);
+    background: #f6fcfb;
+}
+
+.ride-left {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.ride-card.car .avatar {
+    background: var(--teal);
+}
+
+.badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.type-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.type-badge.bus {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.type-badge.car {
+    background: var(--teal-soft);
+    color: var(--teal);
+}
+
+.ride-meta {
+    font-size: 13.5px;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.ride-seats {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 5px;
+}
+
+.ride-seats.full {
+    color: var(--danger);
+}
+
+.ride-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.ride-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 130px;
 }
 
 .price {
-    display: flex;
-    flex-direction: column;
     text-align: right;
 }
 
 .price strong {
-    font-size: 28px;
+    display: block;
+    font-size: 24px;
     color: var(--navy);
+    line-height: 1.1;
 }
 
 .price span {
-    font-size: 13px;
+    font-size: 12px;
+    color: var(--muted);
 }
 
-#available {
-    color: #15803d;
-    font-weight: bold;
-    margin-top: 8px;
+.book-btn {
+    background: var(--orange);
+    color: #162235;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
 }
+
+.book-btn:hover {
+    background: var(--orange-dark);
+}
+
+.book-btn.car-btn {
+    background: var(--teal);
+    color: white;
+}
+
+.book-btn.car-btn:hover {
+    background: #0d5e58;
+}
+
+.book-btn:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+/* =====================================
+   7. BUS SEAT LAYOUT
+   ===================================== */
 
 .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     font-size: 13px;
-    margin-bottom: 18px;
+    margin: 14px 0 18px;
 }
 
 .legend i {
@@ -243,19 +979,12 @@ button {
     height: 13px;
     border-radius: 3px;
     margin-right: 4px;
+    vertical-align: middle;
 }
 
-.green {
-    background: #a9dfbf;
-}
-
-.blue {
-    background: var(--blue);
-}
-
-.gray {
-    background: #cbd5e1;
-}
+.green { background: #a9dfbf; }
+.blue { background: var(--blue); }
+.gray { background: #cbd5e1; }
 
 .bus-layout {
     max-width: 340px;
@@ -268,25 +997,26 @@ button {
 
 .bus-front {
     text-align: center;
-    font-size: 14px;
-    color: #64748b;
+    font-size: 13.5px;
+    color: var(--muted);
     border-bottom: 2px solid var(--border);
-    padding-bottom: 12px;
-    margin-bottom: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 #seatGrid {
     display: grid;
     grid-template-columns: 1fr 1fr 20px 1fr 1fr;
-    gap: 10px;
+    gap: 9px;
 }
 
 .seat {
-    padding: 12px 4px;
-    background: #d9f4e5;
+    padding: 11px 4px;
+    background: var(--green-soft);
     color: #166534;
     border: 1px solid #a9dfbf;
     border-radius: 8px;
+    font-size: 13.5px;
 }
 
 .seat.selected {
@@ -305,43 +1035,97 @@ button {
     grid-column: 3;
 }
 
+/* =====================================
+   8. SUMMARY & TICKET
+   ===================================== */
+
 .summary {
     background: #f0f5fc;
-    border-radius: 10px;
-    padding: 16px;
-    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-top: 14px;
 }
 
 .summary p {
     margin: 4px 0;
+    font-size: 14.5px;
+}
+
+.ticket-badge {
+    display: inline-block;
+    background: var(--green-soft);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.ticket-box {
+    background: #f8fafd;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 14px 0;
+}
+
+.ticket-box p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.ticket-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.ticket-actions .secondary {
+    margin-top: 0;
 }
 
 .whatsapp {
-    display: inline-block;
-    background: #15803d;
+    display: inline-flex;
+    align-items: center;
+    background: var(--green);
     color: white;
     text-decoration: none;
-    padding: 12px 16px;
+    padding: 10px 18px;
     border-radius: 9px;
-    margin-top: 16px;
+    font-size: 14.5px;
+    font-weight: 600;
 }
+
+.whatsapp:hover {
+    background: #166534;
+}
+
+/* =====================================
+   9. OWNER DASHBOARD
+   ===================================== */
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
-    margin: 20px 0;
+    margin: 18px 0 22px;
 }
 
 .stats div {
     background: #edf3fb;
     padding: 15px;
     border-radius: 12px;
+    border: 1px solid var(--border);
 }
 
 .stats span {
     display: block;
-    font-size: 13px;
+    font-size: 12.5px;
+    color: var(--muted);
 }
 
 .stats strong {
@@ -350,27 +1134,44 @@ button {
 }
 
 .booking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
     padding: 15px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-top: 10px;
+    border-left: 4px solid var(--navy);
+    border-radius: 12px;
+    margin-top: 12px;
+    background: #fbfdff;
+}
+
+.booking-item.car {
+    border-left-color: var(--teal);
+}
+
+.booking-item p {
+    font-size: 13.5px;
+    color: #334155;
+    margin-top: 2px;
 }
 
 footer {
     background: var(--navy);
-    color: white;
+    color: #dce9ff;
     text-align: center;
-    padding: 20px;
+    padding: 18px;
+    font-size: 14px;
+    margin-top: auto;
 }
 
-@media (max-width: 600px) {
+/* =====================================
+   10. MOBILE RESPONSIVE
+   ===================================== */
 
-    header {
-        padding: 14px 18px;
-    }
-
-    nav {
-        gap: 12px;
+@media (max-width: 680px) {
+    .site-header {
+        padding: 12px 16px;
     }
 
     .card {
@@ -378,7 +1179,7 @@ footer {
     }
 
     .route-grid {
-        grid-template-columns: 1fr 42px;
+        grid-template-columns: 1fr 46px;
     }
 
     .route-grid > div:last-child {
@@ -390,15 +1191,64 @@ footer {
         gap: 0;
     }
 
-    .stats {
-        grid-template-columns: 1fr;
+    .ride-card {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .bus-info {
-        flex-direction: column;
+    .ride-right {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
     }
 
     .price {
         text-align: left;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking-item {
+        flex-direction: column;
+    }
+
+    .pay-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .combo-menu {
+        position: absolute;
+        left: 0;
+        right: 0;
+    }
+}
+
+/* =====================================
+   11. PRINT ONLY THE TICKET
+   ===================================== */
+
+@media print {
+    header, .hero, footer, .no-print, #booking, #results, #seats, #details, #postRideView, #dashboardView {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    main {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    #ticket {
+        display: block !important;
+        box-shadow: none;
+        border: none;
     }
 }
