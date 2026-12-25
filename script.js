@@ -1,44 +1,38 @@
 // =====================================
-// 0. LIVE THEME SWITCHER (5 Themes)
+// 0. APPEARANCE & THEME SWITCHER
 // =====================================
 
 const themes = [
     {
-        id: "midnight",
-        name: "Royal Midnight & Gold",
-        sub: "Luxury travel agency feel",
-        colors: ["#0f1c36", "#f59e0b", "#0d9488"]
+        id: "light",
+        name: "Sai Mobility Light",
+        sub: "Royal Cobalt & Highway Teal",
+        colors: ["#00236F", "#006A63", "#EFF4FF"]
+    },
+    {
+        id: "dark",
+        name: "Sai Mobility Dark",
+        sub: "Deep Midnight & Ice Cobalt",
+        colors: ["#031427", "#B6C4FF", "#80D5CB"]
     },
     {
         id: "rajasthan",
-        name: "Rajasthan Sunset & Maroon",
-        sub: "Matches your logo & highway vibe",
-        colors: ["#420d1f", "#f97316", "#0f766e"]
-    },
-    {
-        id: "charcoal",
-        name: "Neo-Charcoal & Lime",
-        sub: "Bold Ola / Uber startup vibe",
-        colors: ["#111827", "#a3e635", "#4f46e5"]
-    },
-    {
-        id: "ocean",
-        name: "Ocean Teal & Cyan",
-        sub: "Fresh BlaBlaCar carpool style",
-        colors: ["#0b4f6c", "#00aff5", "#0284c7"]
+        name: "Rajasthan Maroon",
+        sub: "Heritage Crimson & Amber",
+        colors: ["#7C1933", "#B45309", "#FDF2EC"]
     },
     {
         id: "emerald",
-        name: "Emerald Eco & Graphite",
-        sub: "Calm modern green travel look",
-        colors: ["#064e3b", "#10b981", "#0d9488"]
+        name: "Emerald Eco",
+        sub: "Forest Green & Highway Teal",
+        colors: ["#065F46", "#0F766E", "#EAF6F1"]
     }
 ];
 
 function applyTheme(themeId) {
-    const valid = themes.some(t => t.id === themeId) ? themeId : "midnight";
+    const valid = themes.some(t => t.id === themeId) ? themeId : "light";
     document.documentElement.setAttribute("data-theme", valid);
-    localStorage.setItem("saiTheme", valid);
+    localStorage.setItem("saiMobilityTheme", valid);
     renderThemeOptions(valid);
 }
 
@@ -119,8 +113,7 @@ if (themeToggleBtn && themeWrap) {
     });
 }
 
-// Apply saved theme (or default Royal Midnight & Gold) on page load
-applyTheme(localStorage.getItem("saiTheme") || "midnight");
+applyTheme(localStorage.getItem("saiMobilityTheme") || "light");
 
 
 // =====================================
@@ -138,31 +131,26 @@ const stops = [
     "Jaipur"
 ];
 
-// Cumulative bus fares in rupees (demo values).
-const busFarePosition = [
-    0, 40, 150, 250, 300, 350, 400, 450
-];
-
+// Cumulative bus fares in rupees
+const busFarePosition = [0, 40, 150, 250, 300, 350, 400, 450];
+const majorHubs = new Set(["Dholpur", "Bharatpur", "Dausa", "Jaipur"]);
 const TOTAL_BUS_SEATS = 40;
 
 // Owner's WhatsApp number for Bus bookings (country code + 10 digits).
 // Example: "919876543210". Leave empty to pick a contact manually.
 const OWNER_WHATSAPP = "";
 
-// Helper shortcut for getElementById
 const $ = id => document.getElementById(id);
 
-// App state variables
+// App state
 let activeMode = "all";       // Hero tab: "all" | "bus" | "car"
 let activeFilter = "all";     // Results filter: "all" | "bus" | "car" | "price"
 let currentSearch = null;     // { from, to, date, passengers, direction }
-let selectedOption = null;    // Selected Bus or Car ride for booking
-let selectedBusSeats = [];    // Seat numbers selected for Bus booking
+let selectedRideId = "BUS-EXPRESS";
+let selectedOption = null;
+let selectedBusSeats = [];
 
-// Load saved bookings from localStorage
-let bookings = JSON.parse(
-    localStorage.getItem("saiBookings") || "[]"
-);
+let bookings = JSON.parse(localStorage.getItem("saiBookings") || "[]");
 
 
 // =====================================
@@ -185,19 +173,24 @@ function addText(parent, text, tag = "p", className = "") {
     return el;
 }
 
+function makeIcon(name, className = "") {
+    const span = document.createElement("span");
+    span.className = `material-symbols-outlined${className ? " " + className : ""}`;
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = name;
+    return span;
+}
+
+function setMessage(el, msg = "") {
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle("hidden", !msg);
+}
+
 function calculateBusFare(from, to) {
     const fromIndex = stops.indexOf(from);
     const toIndex = stops.indexOf(to);
     return Math.abs(busFarePosition[toIndex] - busFarePosition[fromIndex]);
-}
-
-function getInitials(name) {
-    return name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(word => word[0]?.toUpperCase() || "")
-        .join("") || "ST";
 }
 
 function formatTime12h(time24) {
@@ -206,7 +199,7 @@ function formatTime12h(time24) {
     let h = Number(hStr);
     const ampm = h >= 12 ? "PM" : "AM";
     h = h % 12 || 12;
-    return `${h}:${m} ${ampm}`;
+    return `${String(h).padStart(2, "0")}:${m} ${ampm}`;
 }
 
 function saveBookings() {
@@ -219,7 +212,7 @@ function saveSharedRides() {
 
 
 // =====================================
-// 3. DEMO SHARED CAR RIDES (BlaBlaCar)
+// 3. DEMO SHARED CAR RIDES
 // =====================================
 
 function buildDefaultRides() {
@@ -284,9 +277,7 @@ function buildDefaultRides() {
     ];
 }
 
-let sharedRides = JSON.parse(
-    localStorage.getItem("saiSharedRides") || "null"
-);
+let sharedRides = JSON.parse(localStorage.getItem("saiSharedRides") || "null");
 
 if (!Array.isArray(sharedRides)) {
     sharedRides = buildDefaultRides();
@@ -301,6 +292,11 @@ if (!Array.isArray(sharedRides)) {
 function switchView(viewId) {
     document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
     $(viewId).classList.remove("hidden");
+
+    const hero = $("heroSection");
+    if (hero) {
+        hero.classList.toggle("hidden", viewId !== "searchView");
+    }
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewId);
@@ -317,33 +313,27 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchView(btn.dataset.view));
 });
 
-$("quickPostBtn").addEventListener("click", () => switchView("postRideView"));
-
-// Hero dual mode tabs (Option 1)
+// Hero mode tabs
 document.querySelectorAll(".mode-tab").forEach(tab => {
     tab.addEventListener("click", () => {
         activeMode = tab.dataset.mode;
 
         document.querySelectorAll(".mode-tab").forEach(t => {
-            t.classList.toggle("active", t === tab);
+            const isActive = t === tab;
+            t.classList.toggle("active", isActive);
+            t.setAttribute("aria-selected", String(isActive));
         });
 
-        // Update search button text for clarity
         const btnText =
             activeMode === "bus" ? "Search Buses"
-            : activeMode === "car" ? "Search Shared Cars"
-            : "Search Buses & Cars";
-        $("searchBtn").textContent = btnText;
+            : activeMode === "car" ? "Search Cars"
+            : "Search Rides";
+        $("searchBtnLabel").textContent = btnText;
 
-        // Sync results filter chip when results are already visible
-        if (currentSearch) {
-            setFilter(activeMode === "all" ? "all" : activeMode);
-            switchView("searchView");
-        }
+        setFilter(activeMode === "all" ? "all" : activeMode);
     });
 });
 
-// Fill stop dropdowns for Search AND Post Ride forms
 function fillStopSelect(selectId, defaultValue) {
     const sel = $(selectId);
     sel.innerHTML = "";
@@ -362,30 +352,37 @@ function initForms() {
     $("date").value = today;
     $("rideDate").min = today;
     $("rideDate").value = today;
+    $("passengers").value = "1";
 }
 
 initForms();
 
-function resetBookingFlow() {
-    selectedOption = null;
-    selectedBusSeats = [];
-    ["seats", "details", "ticket"].forEach(id => $(id).classList.add("hidden"));
-    $("seatError").textContent = "";
-    $("bookingError").textContent = "";
+function showRailPanel(panelId) {
+    ["carPrompt", "seats", "details", "ticket"].forEach(id => {
+        $(id).classList.toggle("hidden", id !== panelId);
+    });
 }
 
 function resetSearch() {
     currentSearch = null;
-    resetBookingFlow();
-    $("results").classList.add("hidden");
-    $("searchError").textContent = "";
+    selectedRideId = "BUS-EXPRESS";
+    selectedOption = null;
+    selectedBusSeats = [];
+
+    const grid = $("workspaceGrid");
+    if (grid) grid.classList.add("hidden");
+
+    showRailPanel("seats");
+    setMessage($("searchError"), "");
+    setMessage($("seatError"), "");
+    setMessage($("bookingError"), "");
 }
 
+
 // =====================================
-// 4B. MODERN CITY PICKER, PAX & PAYMENT
+// 4B. CUSTOM CITY PICKERS, PAX & PAYMENT
 // =====================================
 
-const majorHubs = new Set(["Dholpur", "Bharatpur", "Dausa", "Jaipur"]);
 const cityPickerSyncMap = {};
 
 function closeAllCityPickers(exceptWrap = null) {
@@ -400,7 +397,6 @@ function initCityPicker(wrap) {
     const selectEl = $(selectId);
     if (!selectEl) return;
 
-    // Trigger button showing selected stop cleanly
     const trigger = document.createElement("button");
     trigger.type = "button";
     trigger.className = "combo-trigger";
@@ -408,38 +404,29 @@ function initCityPicker(wrap) {
     const left = document.createElement("div");
     left.className = "combo-trigger-left";
 
-    const dot = document.createElement("span");
-    dot.className = `combo-dot ${role === "to" ? "to" : ""}`;
-
-    const textBox = document.createElement("div");
-    textBox.className = "combo-text";
+    const leadIcon = makeIcon(
+        role === "to" ? "location_on" : "trip_origin",
+        `combo-lead-icon${role === "to" ? " to" : ""}`
+    );
 
     const valSpan = document.createElement("span");
     valSpan.className = "combo-value";
 
-    const hintSpan = document.createElement("span");
-    hintSpan.className = "combo-hint";
+    left.appendChild(leadIcon);
+    left.appendChild(valSpan);
 
-    textBox.appendChild(valSpan);
-    textBox.appendChild(hintSpan);
-    left.appendChild(dot);
-    left.appendChild(textBox);
-
-    const chevron = document.createElement("span");
-    chevron.className = "combo-chevron";
-    chevron.textContent = "▼";
+    const chevron = makeIcon("expand_more", "combo-chevron");
 
     trigger.appendChild(left);
     trigger.appendChild(chevron);
 
-    // Floating dropdown menu with live search
     const menu = document.createElement("div");
     menu.className = "combo-menu";
 
     const searchInput = document.createElement("input");
-    searchInput.type = "text";
+    searchInput.type = "search";
     searchInput.className = "combo-search";
-    searchInput.placeholder = "Search stop (e.g. Jaipur, Dausa)...";
+    searchInput.placeholder = "Search stop...";
 
     const optionsList = document.createElement("div");
     optionsList.className = "combo-options";
@@ -454,44 +441,26 @@ function initCityPicker(wrap) {
         optionsList.innerHTML = "";
         const q = query.trim().toLowerCase();
 
-        const filtered = stops
-            .map((stop, idx) => ({ stop, idx }))
-            .filter(item => item.stop.toLowerCase().includes(q));
+        const filtered = stops.filter(stop => stop.toLowerCase().includes(q));
 
         if (filtered.length === 0) {
             addText(optionsList, "No matching stop found", "p", "combo-empty");
             return;
         }
 
-        filtered.forEach(({ stop, idx }) => {
+        filtered.forEach(stop => {
             const isSelected = selectEl.value === stop;
             const optBtn = document.createElement("button");
             optBtn.type = "button";
             optBtn.className = `combo-option ${isSelected ? "selected" : ""}`;
 
-            const optLeft = document.createElement("div");
-            optLeft.className = "combo-opt-left";
-
-            const pin = document.createElement("span");
-            pin.className = "combo-pin";
-            pin.textContent = String(idx + 1);
-
-            const nameBox = document.createElement("div");
-            addText(nameBox, stop, "div", "combo-opt-name");
+            addText(optBtn, stop, "span", "combo-opt-name");
             addText(
-                nameBox,
-                majorHubs.has(stop) ? "Major City Hub · NH Route" : "Highway Stop · Dholpur–Jaipur",
-                "div",
+                optBtn,
+                majorHubs.has(stop) ? "Major Hub" : "Highway Stop",
+                "span",
                 "combo-opt-sub"
             );
-
-            optLeft.appendChild(pin);
-            optLeft.appendChild(nameBox);
-            optBtn.appendChild(optLeft);
-
-            if (isSelected) {
-                addText(optBtn, "Selected", "span", "combo-check");
-            }
 
             optBtn.addEventListener("click", () => {
                 selectEl.value = stop;
@@ -506,12 +475,7 @@ function initCityPicker(wrap) {
     }
 
     function syncTrigger() {
-        const current = selectEl.value || stops[0];
-        const idx = stops.indexOf(current);
-        valSpan.textContent = current;
-        hintSpan.textContent = majorHubs.has(current)
-            ? `Major Hub · Stop ${idx + 1}`
-            : `Highway Stop · Stop ${idx + 1}`;
+        valSpan.textContent = selectEl.value || stops[0];
     }
 
     trigger.addEventListener("click", event => {
@@ -522,14 +486,11 @@ function initCityPicker(wrap) {
         if (!isOpen) {
             searchInput.value = "";
             renderOptions("");
-            setTimeout(() => searchInput.focus(), 40);
+            setTimeout(() => searchInput.focus(), 30);
         }
     });
 
-    searchInput.addEventListener("input", () => {
-        renderOptions(searchInput.value);
-    });
-
+    searchInput.addEventListener("input", () => renderOptions(searchInput.value));
     searchInput.addEventListener("click", event => event.stopPropagation());
 
     cityPickerSyncMap[selectId] = syncTrigger;
@@ -547,17 +508,17 @@ document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeAllCityPickers();
 });
 
-// Modern Passenger Stepper & Quick Chips
+// Compact Passenger Stepper (1-6)
 function setPassengers(count) {
     const clamped = Math.max(1, Math.min(6, Number(count) || 1));
     $("passengers").value = String(clamped);
-    $("paxDisplay").textContent = `${clamped} Passenger${clamped > 1 ? "s" : ""}`;
+    $("paxDisplay").textContent = String(clamped);
     $("paxMinus").disabled = clamped <= 1;
     $("paxPlus").disabled = clamped >= 6;
 
-    document.querySelectorAll(".pax-chip").forEach(chip => {
-        chip.classList.toggle("active", Number(chip.dataset.pax) === clamped);
-    });
+    if (selectedBusSeats.length > clamped) {
+        selectedBusSeats = selectedBusSeats.slice(0, clamped);
+    }
 
     $("passengers").dispatchEvent(new Event("change"));
 }
@@ -570,14 +531,9 @@ $("paxPlus").addEventListener("click", () => {
     setPassengers(Number($("passengers").value) + 1);
 });
 
-document.querySelectorAll(".pax-chip").forEach(chip => {
-    chip.addEventListener("click", () => setPassengers(chip.dataset.pax));
-});
-
-// Initialize passenger display without triggering extra reset
 $("paxMinus").disabled = true;
 
-// Modern Payment Method Cards
+// Payment Method Cards
 document.querySelectorAll(".pay-card").forEach(card => {
     card.addEventListener("click", () => {
         const method = card.dataset.pay;
@@ -589,6 +545,7 @@ document.querySelectorAll(".pay-card").forEach(card => {
     });
 });
 
+// Stop Swaps
 $("swap").addEventListener("click", () => {
     const temp = $("from").value;
     $("from").value = $("to").value;
@@ -604,6 +561,18 @@ $("rideSwap").addEventListener("click", () => {
     syncAllCityPickers();
 });
 
+// Popular Routes Chips
+document.querySelectorAll(".quick-route").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const [f, t] = btn.dataset.route.split(",");
+        $("from").value = f;
+        $("to").value = t;
+        syncAllCityPickers();
+        resetSearch();
+        $("searchBtn").focus();
+    });
+});
+
 ["from", "to", "date", "passengers"].forEach(id => {
     $(id).addEventListener("change", resetSearch);
 });
@@ -615,23 +584,20 @@ $("rideSwap").addEventListener("click", () => {
 
 $("locationBtn").addEventListener("click", () => {
     if (!navigator.geolocation) {
-        $("locationStatus").textContent =
-            "Location is not supported. Select a stop manually.";
+        $("locationStatus").textContent = "Location unsupported · Pick manually";
         return;
     }
 
-    $("locationStatus").textContent = "Requesting location permission...";
+    $("locationStatus").textContent = "Detecting location...";
 
     navigator.geolocation.getCurrentPosition(
         position => {
-            const lat = position.coords.latitude.toFixed(4);
-            const lon = position.coords.longitude.toFixed(4);
-            $("locationStatus").textContent =
-                `Location detected: ${lat}, ${lon}. Please confirm your boarding stop.`;
+            const lat = position.coords.latitude.toFixed(3);
+            const lon = position.coords.longitude.toFixed(3);
+            $("locationStatus").textContent = `Detected (${lat}, ${lon}) · Confirm stop`;
         },
         () => {
-            $("locationStatus").textContent =
-                "Location unavailable. Select your stop manually.";
+            $("locationStatus").textContent = "Location unavailable · Confirm stop";
         },
         { enableHighAccuracy: true, timeout: 10000 }
     );
@@ -642,8 +608,6 @@ $("locationBtn").addEventListener("click", () => {
 // 6. AVAILABILITY CALCULATIONS
 // =====================================
 
-// Note: Old bookings created before this update don't have a `type` field,
-// so we treat `!b.type || b.type === "bus"` as bus bookings.
 function getBookedBusSeats(date, direction) {
     return bookings
         .filter(b =>
@@ -660,7 +624,6 @@ function getCarSeatsBooked(rideId) {
         .reduce((sum, b) => sum + Number(b.seatCount || 0), 0);
 }
 
-// Check if a shared car ride passes through the searched From -> To stops
 function doesRideMatchRoute(ride, searchFrom, searchTo) {
     const rFrom = stops.indexOf(ride.from);
     const rTo = stops.indexOf(ride.to);
@@ -669,11 +632,9 @@ function doesRideMatchRoute(ride, searchFrom, searchTo) {
 
     if (rFrom === -1 || rTo === -1 || sFrom === -1 || sTo === -1) return false;
 
-    // Forward direction (e.g., Dholpur -> Jaipur)
     if (rFrom < rTo && sFrom < sTo) {
         return sFrom >= rFrom && sTo <= rTo;
     }
-    // Reverse direction (e.g., Jaipur -> Dholpur)
     if (rFrom > rTo && sFrom > sTo) {
         return sFrom <= rFrom && sTo >= rTo;
     }
@@ -682,24 +643,52 @@ function doesRideMatchRoute(ride, searchFrom, searchTo) {
 
 
 // =====================================
-// 7. UNIFIED SEARCH & FILTER (Option 2)
+// 7. UNIFIED SEARCH & FILTER
 // =====================================
 
 function setFilter(filter) {
     activeFilter = filter;
     document.querySelectorAll(".filter-bar .filter-chip").forEach(chip => {
-        chip.classList.toggle("active", chip.dataset.filter === filter);
+        const isActive = chip.dataset.filter === filter;
+        chip.classList.toggle("active", isActive);
+        chip.setAttribute("aria-pressed", String(isActive));
     });
-    if (currentSearch) renderResults();
+    if (currentSearch) {
+        const inBookingOrTicket = !$("details").classList.contains("hidden") || !$("ticket").classList.contains("hidden");
+        if (!inBookingOrTicket) {
+            if (filter === "car") {
+                showRailPanel("carPrompt");
+            } else {
+                showRailPanel("seats");
+                renderBusSeats();
+            }
+        }
+        renderResults();
+    }
 }
 
 document.querySelectorAll(".filter-bar .filter-chip").forEach(chip => {
     chip.addEventListener("click", () => setFilter(chip.dataset.filter));
 });
 
-$("searchBtn").addEventListener("click", () => {
-    resetBookingFlow();
-    $("searchError").textContent = "";
+function buildBusOption(from, to, date, direction) {
+    const bookedBusSeats = new Set(getBookedBusSeats(date, direction));
+    const busSeatsLeft = TOTAL_BUS_SEATS - bookedBusSeats.size;
+    return {
+        id: "BUS-EXPRESS",
+        type: "bus",
+        title: "Sai Travells Express",
+        routeText: `${from} → ${to}`,
+        subText: "40-Seater AC Coach · Daily Service",
+        timeText: "07:00 AM / 04:00 PM",
+        seatsLeft: busSeatsLeft,
+        price: calculateBusFare(from, to),
+        note: ""
+    };
+}
+
+function confirmRouteSearch(scrollToResults = true) {
+    setMessage($("searchError"), "");
 
     const from = $("from").value;
     const to = $("to").value;
@@ -707,59 +696,57 @@ $("searchBtn").addEventListener("click", () => {
     const passengers = Number($("passengers").value);
 
     if (from === to) {
-        $("searchError").textContent = "From and To cannot be the same.";
+        setMessage($("searchError"), "From and To stops cannot be the same.");
         return;
     }
 
     if (!date || date < localDate()) {
-        $("searchError").textContent = "Please select a valid journey date.";
+        setMessage($("searchError"), "Please select today or a valid future journey date.");
         return;
     }
 
     const direction = stops.indexOf(from) < stops.indexOf(to) ? "JAIPUR" : "DHOLPUR";
-
     currentSearch = { from, to, date, passengers, direction };
 
-    // Apply hero tab preference as initial filter
+    const busOpt = buildBusOption(from, to, date, direction);
+    selectedRideId = "BUS-EXPRESS";
+    selectedOption = busOpt;
+    selectedBusSeats = [];
+    setMessage($("seatError"), "");
+    setMessage($("bookingError"), "");
+
+    $("workspaceGrid").classList.remove("hidden");
     setFilter(activeMode === "all" ? "all" : activeMode);
 
-    $("results").classList.remove("hidden");
-    $("results").scrollIntoView({ behavior: "smooth" });
-});
+    if (scrollToResults) {
+        $("workspaceGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+$("searchBtn").addEventListener("click", () => confirmRouteSearch(true));
 
 function renderResults() {
     if (!currentSearch) return;
 
     const { from, to, date, passengers, direction } = currentSearch;
     $("resultsSubtitle").textContent =
-        `${from} → ${to}  |  ${date}  |  ${passengers} seat${passengers > 1 ? "s" : ""}`;
+        `${from} → ${to} · ${date} · ${passengers} Seat${passengers > 1 ? "s" : ""}`;
 
-    // 1. Build Sai Travells Bus option
-    const bookedBusSeats = new Set(getBookedBusSeats(date, direction));
-    const busSeatsLeft = TOTAL_BUS_SEATS - bookedBusSeats.size;
-    const busOption = {
-        type: "bus",
-        title: "Sai Travells Express",
-        routeText: `${from} → ${to}`,
-        subText: "Standard Seater Bus · Daily Service",
-        timeText: "07:00 AM / 04:00 PM",
-        seatsLeft: busSeatsLeft,
-        price: calculateBusFare(from, to),
-        note: "Choose your exact seat on the bus layout."
-    };
+    const busOption = buildBusOption(from, to, date, direction);
 
-    // 2. Find matching Shared Car Rides
     const matchingCars = sharedRides
         .filter(ride => ride.date === date && doesRideMatchRoute(ride, from, to))
         .map(ride => {
             const seatsLeft = Math.max(0, ride.totalSeats - getCarSeatsBooked(ride.id));
             return {
+                id: ride.id,
                 type: "car",
                 ride,
-                title: ride.driverName,
+                title: `${ride.driverName} · ${ride.carModel}`,
                 routeText: `${ride.from} → ${ride.to}` +
                     (ride.from !== from || ride.to !== to ? ` (Boarding: ${from} → ${to})` : ""),
-                subText: `${ride.carModel} · ${ride.ac}`,
+                subText: `${ride.ac} Car Pool · ${ride.from} → ${ride.to}` +
+                    (ride.from !== from || ride.to !== to ? ` · Boarding ${from} → ${to}` : ""),
                 timeText: formatTime12h(ride.time),
                 seatsLeft,
                 price: Number(ride.price),
@@ -767,7 +754,6 @@ function renderResults() {
             };
         });
 
-    // 3. Combine & apply filter chips
     let items = [busOption, ...matchingCars];
 
     if (activeFilter === "bus") {
@@ -784,60 +770,84 @@ function renderResults() {
     if (items.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        addText(empty, "No shared car rides found for this route & date.");
-        addText(empty, "Tip: Switch to 'All' to book the Bus, or click '+ Post Your Car Ride'!", "p", "small");
+        addText(empty, "No shared car rides match this route & date.", "h3");
+        addText(empty, "Switch to Express Bus or post your own ride to fill empty seats.", "p", "body-md muted");
+
+        const postBtn = document.createElement("button");
+        postBtn.type = "button";
+        postBtn.className = "outline-pill";
+        postBtn.appendChild(makeIcon("add_circle"));
+        addText(postBtn, "Post Your Car Ride", "span");
+        postBtn.addEventListener("click", () => switchView("postRideView"));
+        empty.appendChild(postBtn);
+
         list.appendChild(empty);
         return;
     }
 
     items.forEach(item => {
-        const card = document.createElement("div");
-        card.className = `ride-card ${item.type}`;
+        const isSelected = selectedRideId === item.id;
+        const card = document.createElement("article");
+        card.className = `ride-card ${item.type}${isSelected ? " selected" : ""}`;
 
-        // Left side: avatar + details
+        // Top row
+        const top = document.createElement("div");
+        top.className = "ride-card-top";
+
         const left = document.createElement("div");
-        left.className = "ride-left";
+        left.className = "ride-card-left";
 
-        const avatar = document.createElement("div");
-        avatar.className = "avatar";
-        avatar.textContent = item.type === "bus" ? "🚌" : getInitials(item.title);
-        left.appendChild(avatar);
+        const iconBox = document.createElement("div");
+        iconBox.className = `ride-icon-box ${item.type}`;
+        iconBox.appendChild(makeIcon(item.type === "bus" ? "directions_bus" : "directions_car"));
+        left.appendChild(iconBox);
 
         const info = document.createElement("div");
+        const titleRow = document.createElement("div");
+        titleRow.className = "ride-title-row";
+        addText(titleRow, item.title, "h3");
+        addText(titleRow, item.type === "bus" ? "Express Bus" : "Car Pool", "span", `type-badge ${item.type}`);
+        info.appendChild(titleRow);
 
-        const badgeRow = document.createElement("div");
-        badgeRow.className = "badge-row";
-        addText(badgeRow, item.type === "bus" ? "Bus" : "Car Pool", "span", `type-badge ${item.type}`);
-        addText(badgeRow, item.timeText, "span", "small");
-        info.appendChild(badgeRow);
-
-        addText(info, item.title, "h3");
-        addText(info, item.routeText, "p", "ride-meta");
-        addText(info, item.subText, "p", "ride-meta");
-
-        const enoughSeats = item.seatsLeft >= passengers;
-        const seatText = item.seatsLeft === 0
-            ? "Sold Out"
-            : enoughSeats
-                ? `${item.seatsLeft} seat${item.seatsLeft > 1 ? "s" : ""} available`
-                : `Only ${item.seatsLeft} seat${item.seatsLeft > 1 ? "s" : ""} left`;
-        addText(info, seatText, "p", `ride-seats ${enoughSeats ? "" : "full"}`);
-
+        addText(info, item.subText, "p", "body-md muted");
         if (item.note) {
             addText(info, item.note, "p", "ride-note");
         }
 
         left.appendChild(info);
-
-        // Right side: price + action button
-        const right = document.createElement("div");
-        right.className = "ride-right";
+        top.appendChild(left);
 
         const priceBox = document.createElement("div");
-        priceBox.className = "price";
-        addText(priceBox, `₹${item.price}`, "strong");
+        priceBox.className = "ride-price-box";
+        addText(priceBox, `₹${item.price}`, "strong", "mono-lg");
         addText(priceBox, "per seat", "span");
-        right.appendChild(priceBox);
+        top.appendChild(priceBox);
+
+        // Bottom row
+        const bottom = document.createElement("div");
+        bottom.className = "ride-card-bottom";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "ride-meta-row";
+
+        const timeItem = document.createElement("span");
+        timeItem.className = "ride-meta-item mono-sm";
+        timeItem.appendChild(makeIcon("schedule", "muted"));
+        addText(timeItem, item.timeText, "span");
+        metaRow.appendChild(timeItem);
+
+        const enoughSeats = item.seatsLeft >= passengers;
+        const seatText = item.seatsLeft === 0
+            ? "Sold Out"
+            : enoughSeats
+                ? `${item.seatsLeft} seat${item.seatsLeft > 1 ? "s" : ""} left`
+                : `Only ${item.seatsLeft} left`;
+
+        const seatItem = document.createElement("span");
+        seatItem.className = `ride-meta-item ride-seats ${enoughSeats ? "" : "full"}`;
+        seatItem.appendChild(makeIcon("event_seat"));
+        addText(seatItem, seatText, "span");
+        metaRow.appendChild(seatItem);
 
         const btn = document.createElement("button");
         btn.type = "button";
@@ -846,6 +856,8 @@ function renderResults() {
         btn.disabled = !enoughSeats;
 
         btn.addEventListener("click", () => {
+            selectedRideId = item.id;
+            renderResults();
             if (item.type === "bus") {
                 startBusSeatSelection(item);
             } else {
@@ -853,10 +865,11 @@ function renderResults() {
             }
         });
 
-        right.appendChild(btn);
+        bottom.appendChild(metaRow);
+        bottom.appendChild(btn);
 
-        card.appendChild(left);
-        card.appendChild(right);
+        card.appendChild(top);
+        card.appendChild(bottom);
         list.appendChild(card);
     });
 }
@@ -867,93 +880,141 @@ function renderResults() {
 // =====================================
 
 function startBusSeatSelection(busOption) {
-    resetBookingFlow();
     selectedOption = busOption;
-    $("seatSubtext").textContent =
-        `${currentSearch.from} → ${currentSearch.to} | Select exactly ${currentSearch.passengers} seat(s).`;
-
-    $("seats").classList.remove("hidden");
+    setMessage($("seatError"), "");
+    showRailPanel("seats");
     renderBusSeats();
-    $("seats").scrollIntoView({ behavior: "smooth" });
+
+    if (window.innerWidth < 1080) {
+        $("seats").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
 function renderBusSeats() {
+    if (!currentSearch || !selectedOption) return;
+
+    const busOption = selectedOption.type === "bus"
+        ? selectedOption
+        : buildBusOption(currentSearch.from, currentSearch.to, currentSearch.date, currentSearch.direction);
+
+    $("seatSubtext").textContent =
+        `Sai Travells Express · ${currentSearch.from} → ${currentSearch.to}`;
+    $("seatUnitFare").textContent = `₹${busOption.price}`;
+
     const grid = $("seatGrid");
     grid.innerHTML = "";
 
     const booked = new Set(getBookedBusSeats(currentSearch.date, currentSearch.direction));
 
-    for (let i = 1; i <= TOTAL_BUS_SEATS; i++) {
-        // Middle aisle after every 2 seats
-        if ((i - 1) % 4 === 2) {
-            const aisle = document.createElement("div");
-            aisle.className = "aisle";
-            grid.appendChild(aisle);
+    for (let row = 0; row < 10; row++) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "seat-row";
+
+        for (let col = 0; col < 5; col++) {
+            if (col === 2) {
+                const aisle = document.createElement("div");
+                aisle.className = "aisle-num";
+                aisle.textContent = String(row + 1);
+                rowEl.appendChild(aisle);
+                continue;
+            }
+
+            const seatOffset = col < 2 ? col : col - 1;
+            const seatNumber = row * 4 + seatOffset + 1;
+            const isBooked = booked.has(seatNumber);
+            const isSelected = selectedBusSeats.includes(seatNumber);
+
+            const seatBtn = document.createElement("button");
+            seatBtn.type = "button";
+            seatBtn.className = `seat${isSelected ? " selected" : ""}`;
+            seatBtn.textContent = String(seatNumber);
+            seatBtn.disabled = isBooked;
+            seatBtn.setAttribute(
+                "aria-label",
+                `Seat ${seatNumber} ${isBooked ? "booked" : isSelected ? "selected" : "available"}`
+            );
+
+            seatBtn.addEventListener("click", () => toggleBusSeat(seatNumber));
+            rowEl.appendChild(seatBtn);
         }
 
-        const seatBtn = document.createElement("button");
-        seatBtn.type = "button";
-        seatBtn.className = "seat";
-        seatBtn.textContent = String(i).padStart(2, "0");
-        seatBtn.disabled = booked.has(i);
-
-        if (selectedBusSeats.includes(i)) {
-            seatBtn.classList.add("selected");
-        }
-
-        seatBtn.addEventListener("click", () => toggleBusSeat(i));
-        grid.appendChild(seatBtn);
+        grid.appendChild(rowEl);
     }
 
-    updateBusSeatSummary();
+    updateBusSeatSummary(busOption.price);
 }
 
 function toggleBusSeat(seatNumber) {
+    if (selectedOption?.type !== "bus") {
+        selectedOption = buildBusOption(
+            currentSearch.from,
+            currentSearch.to,
+            currentSearch.date,
+            currentSearch.direction
+        );
+        selectedRideId = "BUS-EXPRESS";
+        renderResults();
+    }
+
     if (selectedBusSeats.includes(seatNumber)) {
         selectedBusSeats = selectedBusSeats.filter(n => n !== seatNumber);
+    } else if (currentSearch.passengers === 1) {
+        // Single-seat selection swaps smoothly without requiring deselection
+        selectedBusSeats = [seatNumber];
     } else {
         if (selectedBusSeats.length >= currentSearch.passengers) {
-            $("seatError").textContent =
-                `You can only select ${currentSearch.passengers} seat(s). Deselect one first.`;
+            setMessage(
+                $("seatError"),
+                `You can only select ${currentSearch.passengers} seats. Deselect one first.`
+            );
             return;
         }
         selectedBusSeats.push(seatNumber);
     }
 
-    $("seatError").textContent = "";
-    $("details").classList.add("hidden");
+    setMessage($("seatError"), "");
     renderBusSeats();
 }
 
-function updateBusSeatSummary() {
+function updateBusSeatSummary(unitPrice = 0) {
     const formatted = selectedBusSeats
         .slice()
         .sort((a, b) => a - b)
         .map(n => String(n).padStart(2, "0"));
 
     $("selectedSeats").textContent = formatted.join(", ") || "None";
-    $("total").textContent = `₹${selectedBusSeats.length * selectedOption.price}`;
+    $("total").textContent = `₹${selectedBusSeats.length * unitPrice}`;
 }
 
 $("continueBtn").addEventListener("click", () => {
-    if (!selectedOption || selectedOption.type !== "bus") return;
+    if (!currentSearch) return;
+    if (!selectedOption || selectedOption.type !== "bus") {
+        selectedOption = buildBusOption(
+            currentSearch.from,
+            currentSearch.to,
+            currentSearch.date,
+            currentSearch.direction
+        );
+    }
 
     if (selectedBusSeats.length !== currentSearch.passengers) {
-        $("seatError").textContent =
-            `Please select ${currentSearch.passengers} seat(s) to continue.`;
+        setMessage(
+            $("seatError"),
+            `Please select ${currentSearch.passengers} seat${currentSearch.passengers > 1 ? "s" : ""} to continue.`
+        );
         return;
     }
 
+    setMessage($("seatError"), "");
     openDetailsForm();
 });
 
 
 // =====================================
-// 9. CAR POOL BOOKING FLOW
+// 9. CAR POOL & DETAILS FLOW
 // =====================================
 
 function startCarBooking(carOption) {
-    resetBookingFlow();
     selectedOption = carOption;
     openDetailsForm();
 }
@@ -963,39 +1024,59 @@ function openDetailsForm() {
     const total = currentSearch.passengers * selectedOption.price;
 
     $("detailsTitle").textContent = isBus
-        ? "Passenger Details (Bus Booking)"
-        : `Book Seat with ${selectedOption.ride.driverName}`;
+        ? "Complete Your Booking"
+        : `Book with ${selectedOption.ride.driverName}`;
 
     $("finalType").textContent = isBus
-        ? "Sai Travells Express Bus"
-        : `Shared Car (${selectedOption.ride.carModel})`;
+        ? "Sai Travells Express"
+        : `Car Pool · ${selectedOption.ride.carModel}`;
 
     $("finalRoute").textContent = `${currentSearch.from} → ${currentSearch.to}`;
-    $("finalDateTime").textContent = `${currentSearch.date} | ${selectedOption.timeText}`;
+    $("finalDateTime").textContent = `${currentSearch.date} · ${selectedOption.timeText}`;
 
     if (isBus) {
-        $("finalSeatRow").classList.remove("hidden");
-        $("finalSeats").textContent = selectedBusSeats
+        const seatStr = selectedBusSeats
             .slice()
             .sort((a, b) => a - b)
             .map(n => String(n).padStart(2, "0"))
             .join(", ");
+        $("finalSeatRow").textContent = `Bus Seats: ${seatStr}`;
     } else {
-        $("finalSeatRow").classList.remove("hidden");
-        $("finalSeats").textContent = `${currentSearch.passengers} seat(s)`;
+        $("finalSeatRow").textContent = `Car Pool: ${currentSearch.passengers} seat${currentSearch.passengers > 1 ? "s" : ""}`;
     }
 
     $("finalTotal").textContent = `₹${total}`;
-    $("bookingError").textContent = "";
+    setMessage($("bookingError"), "");
 
-    $("details").classList.remove("hidden");
-    $("details").scrollIntoView({ behavior: "smooth" });
+    showRailPanel("details");
+    if (window.innerWidth < 1080) {
+        $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
+
+$("backToSeatsBtn").addEventListener("click", () => {
+    if (selectedOption && selectedOption.type === "car") {
+        if (activeFilter === "car") {
+            showRailPanel("carPrompt");
+            return;
+        }
+        selectedRideId = "BUS-EXPRESS";
+        selectedOption = buildBusOption(
+            currentSearch.from,
+            currentSearch.to,
+            currentSearch.date,
+            currentSearch.direction
+        );
+        renderResults();
+    }
+    showRailPanel("seats");
+    renderBusSeats();
+});
 
 function updatePaymentInfo() {
     $("paymentInfo").textContent = $("payment").value === "Cash"
         ? "Pay the amount in cash directly during your journey."
-        : "Pay via UPI directly to the driver/owner (no online gateway fee).";
+        : "Pay via UPI directly to the driver or owner with zero gateway fee.";
 }
 
 $("payment").addEventListener("change", updatePaymentInfo);
@@ -1003,12 +1084,12 @@ updatePaymentInfo();
 
 
 // =====================================
-// 10. CONFIRM BOOKING & TICKET
+// 10. CONFIRM BOOKING & BOARDING PASS
 // =====================================
 
 $("bookingForm").addEventListener("submit", event => {
     event.preventDefault();
-    $("bookingError").textContent = "";
+    setMessage($("bookingError"), "");
 
     if (!currentSearch || !selectedOption) return;
 
@@ -1017,12 +1098,12 @@ $("bookingForm").addEventListener("submit", event => {
     const payment = $("payment").value;
 
     if (!name) {
-        $("bookingError").textContent = "Please enter passenger name.";
+        setMessage($("bookingError"), "Please enter passenger name.");
         return;
     }
 
     if (!/^[0-9]{10}$/.test(mobile)) {
-        $("bookingError").textContent = "Enter a valid 10-digit mobile number.";
+        setMessage($("bookingError"), "Enter a valid 10-digit WhatsApp number.");
         return;
     }
 
@@ -1033,10 +1114,10 @@ $("bookingForm").addEventListener("submit", event => {
     if (isBus) {
         const booked = new Set(getBookedBusSeats(currentSearch.date, currentSearch.direction));
         if (selectedBusSeats.some(s => booked.has(s))) {
-            $("bookingError").textContent = "One of your selected seats was just booked. Please re-select.";
+            setMessage($("bookingError"), "One of your selected seats was just booked. Please re-select.");
             selectedBusSeats = [];
             renderBusSeats();
-            $("details").classList.add("hidden");
+            showRailPanel("seats");
             return;
         }
 
@@ -1061,9 +1142,9 @@ $("bookingForm").addEventListener("submit", event => {
         const seatsLeft = ride.totalSeats - getCarSeatsBooked(ride.id);
 
         if (currentSearch.passengers > seatsLeft) {
-            $("bookingError").textContent = `Sorry, only ${seatsLeft} seat(s) left in this car.`;
+            setMessage($("bookingError"), `Sorry, only ${seatsLeft} seat(s) left in this car.`);
             renderResults();
-            $("details").classList.add("hidden");
+            showRailPanel("seats");
             return;
         }
 
@@ -1093,34 +1174,39 @@ $("bookingForm").addEventListener("submit", event => {
 
     showTicket(booking);
     renderResults();
-
-    $("details").classList.add("hidden");
-    $("seats").classList.add("hidden");
 });
+
+function addTicketRow(container, label, value, valueClass = "", isTotal = false) {
+    const row = document.createElement("div");
+    row.className = `ticket-row${isTotal ? " total-row" : ""}`;
+    addText(row, label, "span");
+    addText(row, value, "strong", valueClass);
+    container.appendChild(row);
+}
 
 function showTicket(b) {
     const box = $("ticketDetails");
     box.innerHTML = "";
 
     const isBus = !b.type || b.type === "bus";
+    $("ticketPnr").textContent = `PNR: ${b.id}`;
 
-    addText(box, `Booking ID: ${b.id}`, "p");
-    addText(box, `Service: ${isBus ? "Sai Travells Express Bus" : "Shared Car Ride (Car Pool)"}`, "p");
+    addTicketRow(box, "Service", isBus ? "Sai Travells Express Bus" : "Car Pool Ride");
     if (!isBus) {
-        addText(box, `Driver: ${b.driverName} (${b.carModel})`, "p");
-        addText(box, `Driver Contact: ${b.driverMobile}`, "p");
+        addTicketRow(box, "Driver", `${b.driverName} (${b.carModel})`);
+        addTicketRow(box, "Driver Phone", b.driverMobile, "mono-sm");
     }
-    addText(box, `Passenger: ${b.name} (${b.mobile})`, "p");
-    addText(box, `Route: ${b.from} → ${b.to}`, "p");
-    addText(box, `Date: ${b.date}${b.time ? " | " + formatTime12h(b.time) : ""}`, "p");
-    addText(
+    addTicketRow(box, "Passenger", `${b.name} (${b.mobile})`);
+    addTicketRow(box, "Route", `${b.from} → ${b.to}`);
+    addTicketRow(box, "Date", `${b.date}${b.time ? " · " + formatTime12h(b.time) : ""}`, "mono-sm");
+    addTicketRow(
         box,
-        isBus ? `Seats: ${b.seats.map(n => String(n).padStart(2, "0")).join(", ")}` : `Seats Booked: ${b.seatCount}`,
-        "p"
+        "Seats",
+        isBus ? b.seats.map(n => String(n).padStart(2, "0")).join(", ") : `${b.seatCount} seat(s)`,
+        "mono-sm"
     );
-    addText(box, `Total Amount: ₹${b.total} (${b.paymentStatus})`, "p");
+    addTicketRow(box, `Total (${b.paymentStatus})`, `₹${b.total}`, "mono-lg primary-text", true);
 
-    // WhatsApp message (₹0 click-to-chat link!)
     const msg = isBus
         ?
 `Sai Travells - Bus Ticket Confirmation
@@ -1150,23 +1236,25 @@ Payment: ${b.paymentStatus}`;
         ? OWNER_WHATSAPP
         : (b.driverMobile ? `91${b.driverMobile}` : "");
 
-    $("whatsappBtn").href =
-        `https://wa.me/${targetNumber}?text=${encodeURIComponent(msg)}`;
-    $("whatsappBtn").textContent = isBus
+    $("whatsappBtn").href = `https://wa.me/${targetNumber}?text=${encodeURIComponent(msg)}`;
+    $("whatsappBtnText").textContent = isBus
         ? "Send Ticket to Owner (WhatsApp)"
         : `WhatsApp Driver (${b.driverName})`;
 
     $("whatsappNote").textContent =
-        "Confirmation opens directly in WhatsApp (₹0 free — no SMS charges).";
+        "Confirmation opens directly in WhatsApp (free — no SMS charges).";
 
-    $("ticket").classList.remove("hidden");
-    $("ticket").scrollIntoView({ behavior: "smooth" });
+    showRailPanel("ticket");
+    if (window.innerWidth < 1080) {
+        $("ticket").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
 $("printTicketBtn").addEventListener("click", () => window.print());
 
 $("newBooking").addEventListener("click", () => {
     $("bookingForm").reset();
+    $("payment").value = "Cash";
     document.querySelectorAll(".pay-card").forEach(c => {
         c.classList.toggle("active", c.dataset.pay === "Cash");
     });
@@ -1177,13 +1265,13 @@ $("newBooking").addEventListener("click", () => {
 
 
 // =====================================
-// 11. POST A RIDE (BlaBlaCar Driver Mode)
+// 11. POST A RIDE (Driver Mode)
 // =====================================
 
 $("postRideForm").addEventListener("submit", event => {
     event.preventDefault();
-    $("postRideError").textContent = "";
-    $("postRideSuccess").textContent = "";
+    setMessage($("postRideError"), "");
+    setMessage($("postRideSuccess"), "");
 
     const driverName = $("driverName").value.trim();
     const driverMobile = $("driverMobile").value.trim();
@@ -1198,27 +1286,27 @@ $("postRideForm").addEventListener("submit", event => {
     const note = $("rideNote").value.trim();
 
     if (!driverName || !carModel) {
-        $("postRideError").textContent = "Please enter driver name and car model.";
+        setMessage($("postRideError"), "Please enter driver name and car model.");
         return;
     }
 
     if (!/^[0-9]{10}$/.test(driverMobile)) {
-        $("postRideError").textContent = "Enter a valid 10-digit WhatsApp number.";
+        setMessage($("postRideError"), "Enter a valid 10-digit WhatsApp number.");
         return;
     }
 
     if (from === to) {
-        $("postRideError").textContent = "From and To stops cannot be the same.";
+        setMessage($("postRideError"), "From and To stops cannot be the same.");
         return;
     }
 
     if (!date || date < localDate()) {
-        $("postRideError").textContent = "Please select today or a future date.";
+        setMessage($("postRideError"), "Please select today or a future date.");
         return;
     }
 
     if (!price || price < 50) {
-        $("postRideError").textContent = "Price per seat must be at least ₹50.";
+        setMessage($("postRideError"), "Price per seat must be at least ₹50.");
         return;
     }
 
@@ -1247,8 +1335,12 @@ $("postRideForm").addEventListener("submit", event => {
     $("rideDate").value = localDate();
     $("rideTime").value = "08:00";
 
-    $("postRideSuccess").textContent =
-        `✓ Ride published! Passengers searching ${from} → ${to} on ${date} can now see your car.`;
+    setMessage(
+        $("postRideSuccess"),
+        `✓ Ride published! Passengers searching ${from} → ${to} on ${date} can now book your car.`
+    );
+
+    if (currentSearch) renderResults();
 });
 
 
@@ -1287,73 +1379,105 @@ function renderDashboard() {
     $("bookingValue").textContent = `₹${totalValue}`;
     $("rideCount").textContent = sharedRides.length;
 
-    // Render Bookings list
     const bookingList = $("bookingList");
     bookingList.innerHTML = "";
 
     if (bookings.length === 0) {
-        addText(bookingList, "No bookings yet. Book a bus or car seat to see it here!", "p", "small");
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        addText(empty, "No bookings recorded yet.", "h3");
+        addText(empty, "Book a bus seat or shared car ride from Find Ride to see it here.", "p", "body-md muted");
+        bookingList.appendChild(empty);
     } else {
         [...bookings].reverse().forEach(b => {
             const isBus = !b.type || b.type === "bus";
             const item = document.createElement("div");
             item.className = `booking-item ${isBus ? "bus" : "car"}`;
 
+            const left = document.createElement("div");
+            left.className = "booking-item-left";
+
+            const iconBox = document.createElement("div");
+            iconBox.className = `ride-icon-box ${isBus ? "bus" : "car"}`;
+            iconBox.appendChild(makeIcon(isBus ? "directions_bus" : "directions_car"));
+            left.appendChild(iconBox);
+
             const info = document.createElement("div");
+            info.className = "booking-item-info";
+
             const row = document.createElement("div");
-            row.className = "badge-row";
-            addText(row, isBus ? "Bus" : "Car Pool", "span", `type-badge ${isBus ? "bus" : "car"}`);
-            addText(row, b.id, "span", "small");
+            row.className = "ride-title-row";
+            addText(row, b.name, "h3");
+            addText(row, isBus ? "Express Bus" : "Car Pool", "span", `type-badge ${isBus ? "bus" : "car"}`);
+            addText(row, b.id, "span", "mono-sm muted");
             info.appendChild(row);
 
-            addText(info, b.name, "h3");
-            addText(info, `${b.from} → ${b.to} | ${b.date}`, "p");
-            addText(info, `Mobile: ${b.mobile} | Amount: ₹${b.total} (${b.paymentStatus})`, "p");
+            addText(info, `${b.from} → ${b.to} · ${b.date}`, "p");
+            addText(info, `Mobile: ${b.mobile} · ₹${b.total} (${b.paymentStatus})`, "p");
             if (isBus && b.seats) {
-                addText(info, `Seats: ${b.seats.map(n => String(n).padStart(2, "0")).join(", ")}`, "p");
+                addText(info, `Seats: ${b.seats.map(n => String(n).padStart(2, "0")).join(", ")}`, "p", "mono-sm");
             } else {
-                addText(info, `Driver: ${b.driverName || "N/A"} | Seats: ${b.seatCount}`, "p");
+                addText(info, `Driver: ${b.driverName || "N/A"} · ${b.seatCount} seat(s)`, "p");
             }
+
+            left.appendChild(info);
 
             const cancelBtn = document.createElement("button");
             cancelBtn.type = "button";
-            cancelBtn.className = "danger-btn";
+            cancelBtn.className = "danger-pill";
             cancelBtn.textContent = "Cancel";
             cancelBtn.addEventListener("click", () => {
                 bookings = bookings.filter(entry => entry.id !== b.id);
                 saveBookings();
                 renderDashboard();
-                if (currentSearch) renderResults();
+                if (currentSearch) {
+                    renderResults();
+                    renderBusSeats();
+                }
             });
 
-            item.appendChild(info);
+            item.appendChild(left);
             item.appendChild(cancelBtn);
             bookingList.appendChild(item);
         });
     }
 
-    // Render Posted Rides list
     const ridesList = $("postedRidesList");
     ridesList.innerHTML = "";
 
     if (sharedRides.length === 0) {
-        addText(ridesList, "No shared rides posted yet.", "p", "small");
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        addText(empty, "No shared car rides posted.", "h3");
+        addText(empty, "Post a ride or click Reset Demo Rides above.", "p", "body-md muted");
+        ridesList.appendChild(empty);
     } else {
         sharedRides.forEach(ride => {
             const booked = getCarSeatsBooked(ride.id);
-            const left = Math.max(0, ride.totalSeats - booked);
+            const leftSeats = Math.max(0, ride.totalSeats - booked);
 
             const item = document.createElement("div");
             item.className = "booking-item car";
 
+            const left = document.createElement("div");
+            left.className = "booking-item-left";
+
+            const iconBox = document.createElement("div");
+            iconBox.className = "ride-icon-box car";
+            iconBox.appendChild(makeIcon("directions_car"));
+            left.appendChild(iconBox);
+
             const info = document.createElement("div");
-            addText(info, `${ride.driverName} — ${ride.carModel} (${ride.ac})`, "h3");
-            addText(info, `${ride.from} → ${ride.to} | ${ride.date} at ${formatTime12h(ride.time)}`, "p");
-            addText(info, `₹${ride.price}/seat | ${left}/${ride.totalSeats} seats left | Phone: ${ride.driverMobile}`, "p");
+            info.className = "booking-item-info";
+            addText(info, `${ride.driverName} · ${ride.carModel} (${ride.ac})`, "h3");
+            addText(info, `${ride.from} → ${ride.to} · ${ride.date} at ${formatTime12h(ride.time)}`, "p");
+            addText(info, `₹${ride.price}/seat · ${leftSeats}/${ride.totalSeats} seats left · Phone: ${ride.driverMobile}`, "p");
+
+            left.appendChild(info);
 
             const delBtn = document.createElement("button");
             delBtn.type = "button";
-            delBtn.className = "danger-btn";
+            delBtn.className = "danger-pill";
             delBtn.textContent = "Delete";
             delBtn.addEventListener("click", () => {
                 sharedRides = sharedRides.filter(r => r.id !== ride.id);
@@ -1362,11 +1486,19 @@ function renderDashboard() {
                 if (currentSearch) renderResults();
             });
 
-            item.appendChild(info);
+            item.appendChild(left);
             item.appendChild(delBtn);
             ridesList.appendChild(item);
         });
     }
 }
 
-renderDashboard();
+
+// =====================================
+// 13. INITIAL BOOTSTRAP
+// =====================================
+
+(function bootstrapWorkspace() {
+    resetSearch();
+    renderDashboard();
+})();
