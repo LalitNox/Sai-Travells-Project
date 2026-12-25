@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sai Travells | Bus & Car Ride Sharing</title>
+    <title>Sai Travells — Bus Ticket Booking &amp; Car Ride Sharing</title>
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -15,40 +16,66 @@
 <body>
 
     <header class="site-header">
-        <div class="logo">
-            <img src="images/logo.png" alt="Sai Travels Logo" class="logo-img">
-            <div>
-                <span class="logo-title">Sai Travells</span>
-                <span class="logo-sub">Bus &amp; Ride Share</span>
-            </div>
-        </div>
-
-        <nav class="main-nav">
-            <button type="button" class="nav-btn active" data-view="searchView">Find Ride</button>
-            <button type="button" class="nav-btn" data-view="postRideView">+ Post Ride</button>
-            <button type="button" class="nav-btn" data-view="dashboardView">Dashboard</button>
-
-            <div class="theme-wrap" id="themeWrap">
-                <button type="button" class="theme-btn" id="themeToggleBtn" aria-expanded="false" aria-label="Change website theme">
-                    🎨 Theme
-                </button>
-                <div class="theme-menu" id="themeMenu" role="menu">
-                    <div class="theme-menu-title">Choose Website Theme</div>
-                    <div id="themeOptionsList"></div>
+        <div class="header-inner">
+            <div class="logo">
+                <img src="images/logo.png" alt="Sai Travells Crest Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-title">Sai Travells</span>
+                    <span class="logo-sub">NH-21 Bus &amp; Ride Share</span>
                 </div>
             </div>
-        </nav>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <button type="button" class="nav-btn active" data-view="searchView">Find Ride</button>
+                <button type="button" class="nav-btn" data-view="postRideView">Post Ride</button>
+                <button type="button" class="nav-btn" data-view="dashboardView">Owner Dashboard</button>
+            </nav>
+
+            <div class="header-actions">
+                <div class="corridor-pill">
+                    <span class="material-symbols-outlined corridor-pill-icon" aria-hidden="true">route</span>
+                    <span class="mono-sm">Dholpur ↔ Jaipur</span>
+                </div>
+
+                <div class="theme-wrap" id="themeWrap">
+                    <button type="button" class="theme-btn" id="themeToggleBtn" aria-expanded="false" aria-label="Change appearance theme" title="Appearance & Theme">
+                        <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                    </button>
+                    <div class="theme-menu" id="themeMenu" role="menu">
+                        <div class="theme-menu-title">Appearance &amp; Theme</div>
+                        <div id="themeOptionsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <section class="hero">
-        <h1>Travel Smart: Bus &amp; Shared Cars</h1>
-        <p>Book Sai Travells Express Bus or share a car ride between Dholpur and Jaipur.</p>
+    <section class="hero" id="heroSection">
+        <div class="hero-overlay">
+            <div class="hero-inner">
+                <div class="hero-badge">
+                    <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                    <span>Daily Express Coach &amp; Verified Carpools</span>
+                </div>
 
-        <!-- Option 1: Dual Mode Tabs right on top -->
-        <div class="mode-tabs" role="tablist" aria-label="Travel Mode">
-            <button type="button" class="mode-tab active" data-mode="all">All Rides</button>
-            <button type="button" class="mode-tab" data-mode="bus">🚌 Bus Booking</button>
-            <button type="button" class="mode-tab" data-mode="car">🚗 Car Pool</button>
+                <h1>Dholpur to Jaipur, on your schedule.</h1>
+                <p>Reserve exact seats on the 40-seater Sai Travells Express or join a verified highway carpool across 8 NH-21 stops.</p>
+
+                <div class="mode-tabs" role="tablist" aria-label="Travel Mode">
+                    <button type="button" role="tab" aria-selected="true" class="mode-tab active" data-mode="all">
+                        <span class="material-symbols-outlined" aria-hidden="true">commute</span>
+                        <span>All Rides</span>
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" class="mode-tab" data-mode="bus">
+                        <span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
+                        <span>Bus Booking</span>
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" class="mode-tab" data-mode="car">
+                        <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+                        <span>Car Pool</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -59,343 +86,458 @@
         <!-- ================================= -->
         <div id="searchView" class="view">
 
-            <section class="card" id="booking">
-                <h2>Search Your Journey</h2>
-
-                <div class="route-grid">
-                    <div>
-                        <label for="from">From (Pickup Stop)</label>
-                        <div class="combo-wrap" data-select="from" data-role="from">
-                            <select id="from" class="native-hidden"></select>
+            <!-- Floating Search Dock -->
+            <section class="search-dock-wrap" aria-label="Journey Search">
+                <div class="search-dock" id="booking">
+                    <div class="search-dock-grid">
+                        <div class="field-from">
+                            <span class="field-label">From (Pickup Stop)</span>
+                            <div class="combo-wrap" data-select="from" data-role="from">
+                                <select id="from" class="native-hidden" aria-label="From pickup stop"></select>
+                            </div>
                         </div>
-                    </div>
 
-                    <button type="button" class="swap" id="swap" title="Swap stops">⇄</button>
-
-                    <div>
-                        <label for="to">To (Drop Stop)</label>
-                        <div class="combo-wrap" data-select="to" data-role="to">
-                            <select id="to" class="native-hidden"></select>
+                        <div class="field-swap">
+                            <button type="button" class="swap" id="swap" aria-label="Swap pickup and drop stops" title="Swap stops">
+                                <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                            </button>
                         </div>
-                    </div>
-                </div>
 
-                <button type="button" class="location-btn" id="locationBtn">
-                    ◎ Use Current Location
-                </button>
-                <p id="locationStatus" class="small"></p>
+                        <div class="field-to">
+                            <span class="field-label">To (Drop Stop)</span>
+                            <div class="combo-wrap" data-select="to" data-role="to">
+                                <select id="to" class="native-hidden" aria-label="To drop stop"></select>
+                            </div>
+                        </div>
 
-                <div class="two-grid search-bottom-grid">
-                    <div>
-                        <label for="date">Journey Date</label>
-                        <input type="date" id="date">
-                    </div>
+                        <div class="field-date">
+                            <label for="date" class="field-label">Journey Date</label>
+                            <input type="date" id="date" class="dock-input">
+                        </div>
 
-                    <div>
-                        <label for="passengers">Passengers / Seats</label>
-                        <select id="passengers" class="native-hidden">
-                            <option value="1">1 Passenger</option>
-                            <option value="2">2 Passengers</option>
-                            <option value="3">3 Passengers</option>
-                            <option value="4">4 Passengers</option>
-                            <option value="5">5 Passengers</option>
-                            <option value="6">6 Passengers</option>
-                        </select>
+                        <div class="field-seats">
+                            <span class="field-label">Seats</span>
+                            <select id="passengers" class="native-hidden" aria-label="Passengers">
+                                <option value="1" selected>1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
 
-                        <div class="pax-control" id="paxControl">
-                            <div class="pax-stepper">
+                            <div class="pax-stepper" id="paxControl">
                                 <button type="button" class="pax-btn" id="paxMinus" aria-label="Decrease passengers">−</button>
-                                <span class="pax-count" id="paxDisplay">1 Passenger</span>
+                                <span class="pax-count" id="paxDisplay">1</span>
                                 <button type="button" class="pax-btn" id="paxPlus" aria-label="Increase passengers">+</button>
                             </div>
-                            <div class="pax-chips" role="group" aria-label="Quick select passengers">
-                                <button type="button" class="pax-chip active" data-pax="1">1</button>
-                                <button type="button" class="pax-chip" data-pax="2">2</button>
-                                <button type="button" class="pax-chip" data-pax="3">3</button>
-                                <button type="button" class="pax-chip" data-pax="4">4</button>
-                                <button type="button" class="pax-chip" data-pax="5">5</button>
-                                <button type="button" class="pax-chip" data-pax="6">6</button>
-                            </div>
+                        </div>
+
+                        <div class="field-cta">
+                            <button type="button" id="searchBtn" class="primary-pill search-cta">
+                                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                                <span id="searchBtnLabel">Search Rides</span>
+                            </button>
                         </div>
                     </div>
-                </div>
 
-                <button type="button" id="searchBtn" class="primary">
-                    Search Buses &amp; Cars
-                </button>
-                <p id="searchError" class="error"></p>
-            </section>
+                    <div class="search-dock-footer">
+                        <div class="popular-routes">
+                            <span class="popular-label">Popular Routes:</span>
+                            <button type="button" class="quick-route" data-route="Dholpur,Jaipur">Dholpur → Jaipur</button>
+                            <button type="button" class="quick-route" data-route="Bharatpur,Jaipur">Bharatpur → Jaipur</button>
+                            <button type="button" class="quick-route" data-route="Jaipur,Dholpur">Jaipur → Dholpur</button>
+                        </div>
 
-            <!-- Option 2: Unified Search Results with Filter Chips -->
-            <section class="card hidden" id="results">
-                <div class="results-header">
-                    <div>
-                        <h2>Available Rides</h2>
-                        <p id="resultsSubtitle" class="small"></p>
-                    </div>
-                    <button type="button" id="quickPostBtn" class="secondary small-btn">
-                        + Post Your Car Ride
-                    </button>
-                </div>
-
-                <div class="filter-bar" role="group" aria-label="Filter results">
-                    <button type="button" class="filter-chip active" data-filter="all">All</button>
-                    <button type="button" class="filter-chip" data-filter="bus">🚌 Bus</button>
-                    <button type="button" class="filter-chip" data-filter="car">🚗 Car Pool</button>
-                    <button type="button" class="filter-chip" data-filter="price">₹ Lowest Price</button>
-                </div>
-
-                <div id="resultsList" class="results-list"></div>
-            </section>
-
-            <!-- Bus 40-Seat Selection Layout -->
-            <section class="card hidden" id="seats">
-                <h2>Choose Your Bus Seats</h2>
-                <p id="seatSubtext" class="small"></p>
-
-                <div class="legend">
-                    <span><i class="green"></i> Available</span>
-                    <span><i class="blue"></i> Selected</span>
-                    <span><i class="gray"></i> Booked</span>
-                </div>
-
-                <div class="bus-layout">
-                    <div class="bus-front">Front of Bus · Steering ✇</div>
-                    <div id="seatGrid"></div>
-                </div>
-
-                <div class="summary">
-                    <p>Selected Seats: <strong id="selectedSeats">None</strong></p>
-                    <p>Total Amount: <strong id="total">₹0</strong></p>
-                </div>
-
-                <p id="seatError" class="error"></p>
-
-                <button type="button" id="continueBtn" class="primary">
-                    Continue to Booking
-                </button>
-            </section>
-
-            <!-- Passenger Details (Works for BOTH Bus & Car Pool) -->
-            <section class="card hidden" id="details">
-                <h2 id="detailsTitle">Passenger Details</h2>
-
-                <div class="summary" id="bookingSummaryBox">
-                    <p>Ride Type: <strong id="finalType"></strong></p>
-                    <p>Journey: <strong id="finalRoute"></strong></p>
-                    <p>Date &amp; Time: <strong id="finalDateTime"></strong></p>
-                    <p id="finalSeatRow">Seats: <strong id="finalSeats"></strong></p>
-                    <p>Total Amount: <strong id="finalTotal"></strong></p>
-                </div>
-
-                <form id="bookingForm">
-                    <label for="name">Passenger Name</label>
-                    <input type="text" id="name" placeholder="Enter full name" required>
-
-                    <label for="mobile">Mobile Number (WhatsApp)</label>
-                    <input type="tel" id="mobile" placeholder="Enter 10-digit number"
-                        pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
-
-                    <label for="payment">Payment Method</label>
-                    <select id="payment" class="native-hidden">
-                        <option value="Cash">Cash on Journey</option>
-                        <option value="UPI">UPI (Pay to Driver / Owner)</option>
-                    </select>
-                    <div class="pay-cards" role="group" aria-label="Payment method">
-                        <button type="button" class="pay-card active" data-pay="Cash">
-                            <span class="pay-icon">💵</span>
-                            <span>
-                                <strong>Cash on Journey</strong>
-                                <small>Pay directly while boarding</small>
-                            </span>
-                        </button>
-                        <button type="button" class="pay-card" data-pay="UPI">
-                            <span class="pay-icon">📱</span>
-                            <span>
-                                <strong>UPI Direct</strong>
-                                <small>Zero fee · Pay driver/owner</small>
-                            </span>
+                        <button type="button" class="location-btn" id="locationBtn">
+                            <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+                            <span id="locationStatus">Use Current Location</span>
                         </button>
                     </div>
-                    <p id="paymentInfo" class="small"></p>
 
-                    <p id="bookingError" class="error"></p>
-
-                    <button type="submit" class="primary">
-                        Confirm Booking
-                    </button>
-                </form>
-            </section>
-
-            <!-- Confirmed Ticket Card (Printable + WhatsApp Share) -->
-            <section class="card hidden" id="ticket">
-                <div class="ticket-badge">✓ Booking Confirmed</div>
-                <h2>Your Journey Ticket</h2>
-                <div id="ticketDetails" class="ticket-box"></div>
-
-                <div class="ticket-actions no-print">
-                    <a id="whatsappBtn" class="whatsapp" target="_blank" rel="noopener noreferrer">
-                        Send on WhatsApp
-                    </a>
-                    <button type="button" id="printTicketBtn" class="secondary">
-                        🖨 Print / Save PDF
-                    </button>
-                    <button type="button" id="newBooking" class="outline-btn">
-                        Book Another Ride
-                    </button>
+                    <p id="searchError" class="error hidden" role="alert"></p>
                 </div>
-                <p class="small no-print" id="whatsappNote"></p>
             </section>
 
+            <!-- 2-Column Booking Split (Appears after confirming route) -->
+            <div class="workspace-grid hidden" id="workspaceGrid">
+
+                <!-- Left Column: Available Rides Feed -->
+                <section class="rides-col" id="results" aria-label="Available Rides">
+                    <div class="results-header">
+                        <div>
+                            <h2>Available Rides</h2>
+                            <p id="resultsSubtitle" class="body-md muted"></p>
+                        </div>
+
+                        <div class="filter-bar" role="group" aria-label="Filter results">
+                            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="filter-chip" data-filter="bus" aria-pressed="false">Express Bus</button>
+                            <button type="button" class="filter-chip" data-filter="car" aria-pressed="false">Car Pool</button>
+                            <button type="button" class="filter-chip" data-filter="price" aria-pressed="false">Lowest Price</button>
+                        </div>
+                    </div>
+
+                    <div id="resultsList" class="results-list"></div>
+                </section>
+
+                <!-- Right Column: Sticky Booking Workspace -->
+                <aside class="booking-rail" aria-label="Booking Workspace">
+
+                    <!-- Car Pool Selection Prompt -->
+                    <section class="rail-card hidden" id="carPrompt">
+                        <span class="eyebrow-pill secondary">CAR POOL BOOKING</span>
+                        <h3>Select a Shared Car Ride</h3>
+                        <p class="body-md muted">Click <strong>Book Car Seat</strong> on any carpool listing to enter passenger details and confirm your seat.</p>
+                    </section>
+
+                    <!-- Panel 1: 40-Seat Bus Deck -->
+                    <section class="rail-card" id="seats">
+                        <div class="rail-head">
+                            <div>
+                                <span class="eyebrow-pill primary">STEP 1 · SEAT SELECTION</span>
+                                <h3>Choose Your Bus Seats</h3>
+                                <p id="seatSubtext" class="body-md muted"></p>
+                            </div>
+                            <span id="seatUnitFare" class="mono-lg primary-text">₹450</span>
+                        </div>
+
+                        <div class="legend">
+                            <span><i class="swatch avail"></i> Available</span>
+                            <span><i class="swatch sel"></i> Selected</span>
+                            <span><i class="swatch booked"></i> Booked</span>
+                        </div>
+
+                        <div class="bus-layout">
+                            <div class="bus-front">
+                                <span class="field-label mb-0">Front Deck · 2+2 Seater</span>
+                                <span class="driver-tag">
+                                    <span class="material-symbols-outlined" aria-hidden="true">airline_seat_recline_extra</span>
+                                    Driver
+                                </span>
+                            </div>
+                            <div id="seatGrid" class="seat-grid"></div>
+                        </div>
+
+                        <div class="rail-footer">
+                            <div class="rail-total-box">
+                                <span class="rail-selected-label">Selected: <strong id="selectedSeats" class="mono-sm">None</strong></span>
+                                <strong id="total" class="mono-lg primary-text">₹0</strong>
+                            </div>
+                            <button type="button" id="continueBtn" class="primary-pill">
+                                <span>Continue</span>
+                                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                            </button>
+                        </div>
+
+                        <p id="seatError" class="error hidden" role="alert"></p>
+                    </section>
+
+                    <!-- Panel 2: Passenger Details & Payment -->
+                    <section class="rail-card hidden" id="details">
+                        <div class="rail-head">
+                            <div>
+                                <span class="eyebrow-pill secondary">STEP 2 · PASSENGER DETAILS</span>
+                                <h3 id="detailsTitle">Complete Your Booking</h3>
+                            </div>
+                            <button type="button" id="backToSeatsBtn" class="back-pill">
+                                <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                                <span>Change</span>
+                            </button>
+                        </div>
+
+                        <div class="summary-box" id="bookingSummaryBox">
+                            <div class="summary-top">
+                                <span id="finalType" class="headline-sm"></span>
+                                <strong id="finalTotal" class="mono-lg primary-text"></strong>
+                            </div>
+                            <p id="finalRoute" class="body-md muted"></p>
+                            <p id="finalDateTime" class="body-md muted"></p>
+                            <p id="finalSeatRow" class="mono-sm"></p>
+                        </div>
+
+                        <form id="bookingForm" class="stack-form">
+                            <label class="input-group">
+                                <span class="field-label">Passenger Name</span>
+                                <input type="text" id="name" placeholder="Enter full name" required>
+                            </label>
+
+                            <label class="input-group">
+                                <span class="field-label">WhatsApp Mobile</span>
+                                <div class="input-icon-wrap">
+                                    <span class="material-symbols-outlined input-lead-icon" aria-hidden="true">call</span>
+                                    <input type="tel" id="mobile" class="has-icon mono-input" placeholder="10-digit mobile number"
+                                        pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
+                                </div>
+                            </label>
+
+                            <div class="input-group">
+                                <span class="field-label">Payment Method</span>
+                                <select id="payment" class="native-hidden">
+                                    <option value="Cash">Cash on Journey</option>
+                                    <option value="UPI">UPI (Pay to Driver / Owner)</option>
+                                </select>
+                                <div class="pay-cards" role="group" aria-label="Payment method">
+                                    <button type="button" class="pay-card active" data-pay="Cash">
+                                        <span class="material-symbols-outlined pay-icon primary-text" aria-hidden="true">payments</span>
+                                        <span>
+                                            <strong>Cash</strong>
+                                            <small>Pay at boarding</small>
+                                        </span>
+                                    </button>
+                                    <button type="button" class="pay-card" data-pay="UPI">
+                                        <span class="material-symbols-outlined pay-icon secondary-text" aria-hidden="true">qr_code_2</span>
+                                        <span>
+                                            <strong>UPI Direct</strong>
+                                            <small>Zero fee</small>
+                                        </span>
+                                    </button>
+                                </div>
+                                <p id="paymentInfo" class="body-sm muted"></p>
+                            </div>
+
+                            <p id="bookingError" class="error hidden" role="alert"></p>
+
+                            <button type="submit" class="primary-pill full-width">
+                                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                                <span>Confirm Booking</span>
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Panel 3: Confirmed Boarding Pass -->
+                    <section class="rail-card hidden" id="ticket">
+                        <div class="rail-head align-center">
+                            <span class="ticket-badge">
+                                <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                                Booking Confirmed
+                            </span>
+                            <span id="ticketPnr" class="mono-sm muted"></span>
+                        </div>
+
+                        <div>
+                            <h3>Your Boarding Pass</h3>
+                            <p class="body-md muted">Show this pass to the conductor or driver when boarding.</p>
+                        </div>
+
+                        <div id="ticketDetails" class="ticket-box"></div>
+
+                        <div class="ticket-actions no-print">
+                            <a id="whatsappBtn" class="whatsapp-pill full-width" target="_blank" rel="noopener noreferrer">
+                                <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                                <span id="whatsappBtnText">Send Pass on WhatsApp</span>
+                            </a>
+                            <div class="ticket-sub-actions">
+                                <button type="button" id="printTicketBtn" class="outline-pill">
+                                    <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                                    <span>Print / Save PDF</span>
+                                </button>
+                                <button type="button" id="newBooking" class="outline-pill">
+                                    Book Another Ride
+                                </button>
+                            </div>
+                        </div>
+                        <p class="body-sm muted no-print" id="whatsappNote"></p>
+                    </section>
+
+                </aside>
+            </div>
         </div>
 
         <!-- ================================= -->
-        <!-- VIEW 2: POST A RIDE (BlaBlaCar)   -->
+        <!-- VIEW 2: POST A RIDE (Car Pool)    -->
         <!-- ================================= -->
-        <div id="postRideView" class="view hidden">
-            <section class="card">
-                <h2>Post a Shared Car Ride</h2>
-                <p class="small">Driving between Dholpur &amp; Jaipur? Share your empty seats and split fuel cost.</p>
-
-                <form id="postRideForm">
-                    <div class="two-grid">
-                        <div>
-                            <label for="driverName">Driver Name</label>
-                            <input type="text" id="driverName" placeholder="e.g. Rahul Sharma" required>
-                        </div>
-                        <div>
-                            <label for="driverMobile">Driver WhatsApp Number</label>
-                            <input type="tel" id="driverMobile" placeholder="10-digit mobile number"
-                                pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
-                        </div>
+        <div id="postRideView" class="view view-padded hidden">
+            <div class="post-grid">
+                <section class="surface-card">
+                    <div class="section-intro">
+                        <span class="eyebrow-pill secondary">CARPOOL HOST · NH-21 CORRIDOR</span>
+                        <h2>Post a Shared Car Ride</h2>
+                        <p class="body-md muted">Driving between Dholpur &amp; Jaipur? Share your empty seats and split fuel cost with verified passengers.</p>
                     </div>
 
-                    <div class="route-grid">
-                        <div>
-                            <label for="rideFrom">From (Pickup Stop)</label>
-                            <div class="combo-wrap" data-select="rideFrom" data-role="from">
-                                <select id="rideFrom" class="native-hidden"></select>
+                    <form id="postRideForm" class="stack-form">
+                        <div class="two-grid">
+                            <label class="input-group">
+                                <span class="field-label">Driver Name</span>
+                                <input type="text" id="driverName" placeholder="e.g. Rahul Sharma" required>
+                            </label>
+                            <label class="input-group">
+                                <span class="field-label">Driver WhatsApp Number</span>
+                                <div class="input-icon-wrap">
+                                    <span class="material-symbols-outlined input-lead-icon" aria-hidden="true">call</span>
+                                    <input type="tel" id="driverMobile" class="has-icon mono-input" placeholder="10-digit mobile number"
+                                        pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="route-grid">
+                            <div>
+                                <span class="field-label">From (Pickup Stop)</span>
+                                <div class="combo-wrap" data-select="rideFrom" data-role="from">
+                                    <select id="rideFrom" class="native-hidden" aria-label="Ride pickup stop"></select>
+                                </div>
+                            </div>
+                            <div class="field-swap">
+                                <button type="button" class="swap" id="rideSwap" aria-label="Swap ride stops" title="Swap stops">
+                                    <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+                                </button>
+                            </div>
+                            <div>
+                                <span class="field-label">To (Drop Stop)</span>
+                                <div class="combo-wrap" data-select="rideTo" data-role="to">
+                                    <select id="rideTo" class="native-hidden" aria-label="Ride drop stop"></select>
+                                </div>
                             </div>
                         </div>
-                        <button type="button" class="swap" id="rideSwap" title="Swap stops">⇄</button>
-                        <div>
-                            <label for="rideTo">To (Drop Stop)</label>
-                            <div class="combo-wrap" data-select="rideTo" data-role="to">
-                                <select id="rideTo" class="native-hidden"></select>
-                            </div>
+
+                        <div class="two-grid">
+                            <label class="input-group">
+                                <span class="field-label">Journey Date</span>
+                                <input type="date" id="rideDate" required>
+                            </label>
+                            <label class="input-group">
+                                <span class="field-label">Departure Time</span>
+                                <input type="time" id="rideTime" value="08:00" required>
+                            </label>
                         </div>
+
+                        <div class="two-grid">
+                            <label class="input-group">
+                                <span class="field-label">Car Model</span>
+                                <input type="text" id="carModel" placeholder="e.g. Swift Dzire / Ertiga" required>
+                            </label>
+                            <label class="input-group">
+                                <span class="field-label">Price per Seat (₹)</span>
+                                <input type="number" id="ridePrice" class="mono-input" min="50" max="5000" step="10"
+                                    placeholder="e.g. 250" required>
+                            </label>
+                        </div>
+
+                        <div class="two-grid">
+                            <label class="input-group">
+                                <span class="field-label">Available Seats</span>
+                                <select id="rideSeats">
+                                    <option value="1">1 Seat</option>
+                                    <option value="2">2 Seats</option>
+                                    <option value="3" selected>3 Seats</option>
+                                    <option value="4">4 Seats</option>
+                                    <option value="5">5 Seats</option>
+                                    <option value="6">6 Seats</option>
+                                </select>
+                            </label>
+                            <label class="input-group">
+                                <span class="field-label">AC / Car Type</span>
+                                <select id="rideAc">
+                                    <option value="AC">AC Car</option>
+                                    <option value="Non-AC">Non-AC Car</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label class="input-group">
+                            <span class="field-label">Extra Note (Optional)</span>
+                            <input type="text" id="rideNote" placeholder="e.g. Pickup from Bus Stand, small luggage only">
+                        </label>
+
+                        <p id="postRideError" class="error hidden" role="alert"></p>
+                        <p id="postRideSuccess" class="success hidden" role="status"></p>
+
+                        <button type="submit" class="primary-pill full-width">
+                            <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+                            <span>Publish Ride</span>
+                        </button>
+                    </form>
+                </section>
+
+                <aside class="surface-card guide-card">
+                    <span class="eyebrow-pill primary">NH-21 FARE REFERENCE</span>
+                    <h3>Highway Stop Guide</h3>
+                    <p class="body-md muted">Standard Sai Travells Express fares from Dholpur along NH-21 to help price your carpool competitively.</p>
+
+                    <div class="fare-table">
+                        <div class="fare-row"><span>Dholpur → Mania</span><strong class="mono-sm">₹40</strong></div>
+                        <div class="fare-row"><span>Dholpur → Bharatpur</span><strong class="mono-sm">₹150</strong></div>
+                        <div class="fare-row"><span>Dholpur → Mahwa</span><strong class="mono-sm">₹250</strong></div>
+                        <div class="fare-row"><span>Dholpur → Sikandra</span><strong class="mono-sm">₹300</strong></div>
+                        <div class="fare-row"><span>Dholpur → Dausa</span><strong class="mono-sm">₹350</strong></div>
+                        <div class="fare-row"><span>Dholpur → Kanota</span><strong class="mono-sm">₹400</strong></div>
+                        <div class="fare-row"><span>Dholpur → Jaipur</span><strong class="mono-sm">₹450</strong></div>
                     </div>
 
-                    <div class="two-grid">
-                        <div>
-                            <label for="rideDate">Journey Date</label>
-                            <input type="date" id="rideDate" required>
+                    <div class="guide-tips">
+                        <div class="guide-tip">
+                            <span class="material-symbols-outlined secondary-text" aria-hidden="true">route</span>
+                            <span>Intermediate stops along your route automatically match passenger searches.</span>
                         </div>
-                        <div>
-                            <label for="rideTime">Departure Time</label>
-                            <input type="time" id="rideTime" value="08:00" required>
-                        </div>
-                    </div>
-
-                    <div class="two-grid">
-                        <div>
-                            <label for="carModel">Car Model</label>
-                            <input type="text" id="carModel" placeholder="e.g. Swift Dzire / Ertiga" required>
-                        </div>
-                        <div>
-                            <label for="ridePrice">Price per Seat (₹)</label>
-                            <input type="number" id="ridePrice" min="50" max="5000" step="10"
-                                placeholder="e.g. 250" required>
+                        <div class="guide-tip">
+                            <span class="material-symbols-outlined secondary-text" aria-hidden="true">chat</span>
+                            <span>Passengers confirm directly on your WhatsApp with zero commission fees.</span>
                         </div>
                     </div>
-
-                    <div class="two-grid">
-                        <div>
-                            <label for="rideSeats">Available Seats</label>
-                            <select id="rideSeats">
-                                <option value="1">1 Seat</option>
-                                <option value="2">2 Seats</option>
-                                <option value="3" selected>3 Seats</option>
-                                <option value="4">4 Seats</option>
-                                <option value="5">5 Seats</option>
-                                <option value="6">6 Seats</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="rideAc">AC / Car Type</label>
-                            <select id="rideAc">
-                                <option value="AC">AC Car</option>
-                                <option value="Non-AC">Non-AC Car</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <label for="rideNote">Extra Note (Optional)</label>
-                    <input type="text" id="rideNote" placeholder="e.g. Pickup from Bus Stand, small luggage only">
-
-                    <p id="postRideError" class="error"></p>
-                    <p id="postRideSuccess" class="success"></p>
-
-                    <button type="submit" class="primary">
-                        Publish Ride
-                    </button>
-                </form>
-            </section>
+                </aside>
+            </div>
         </div>
 
         <!-- ================================= -->
         <!-- VIEW 3: OWNER DASHBOARD           -->
         <!-- ================================= -->
-        <div id="dashboardView" class="view hidden">
-            <section class="card">
+        <div id="dashboardView" class="view view-padded hidden">
+            <section class="surface-card">
                 <div class="results-header">
                     <div>
+                        <span class="eyebrow-pill primary">OPERATIONS · LOCAL DEMO</span>
                         <h2>Owner Dashboard</h2>
-                        <p class="small">Local demo — data is saved on this browser (Supabase/Firebase ready later).</p>
+                        <p class="body-md muted">Local demo — data is saved on this browser (Supabase/Firebase ready later).</p>
                     </div>
-                    <button type="button" id="resetDemoBtn" class="outline-btn small-btn">
-                        Reset Demo Rides
+                    <button type="button" id="resetDemoBtn" class="outline-pill">
+                        <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+                        <span>Reset Demo Rides</span>
                     </button>
                 </div>
 
                 <div class="stats">
-                    <div>
-                        <span>Total Bookings</span>
-                        <strong id="bookingCount">0</strong>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Total Bookings</span>
+                        <strong id="bookingCount" class="mono-lg">0</strong>
                     </div>
-                    <div>
-                        <span>Seats Booked</span>
-                        <strong id="bookedCount">0</strong>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Seats Booked</span>
+                        <strong id="bookedCount" class="mono-lg">0</strong>
                     </div>
-                    <div>
-                        <span>Booking Value</span>
-                        <strong id="bookingValue">₹0</strong>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Booking Value</span>
+                        <strong id="bookingValue" class="mono-lg secondary-text">₹0</strong>
                     </div>
-                    <div>
-                        <span>Shared Rides</span>
-                        <strong id="rideCount">0</strong>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Shared Rides</span>
+                        <strong id="rideCount" class="mono-lg">0</strong>
                     </div>
                 </div>
 
-                <div class="dash-tabs">
+                <div class="dash-tabs" role="group" aria-label="Dashboard sections">
                     <button type="button" class="filter-chip active" data-dash="bookings">All Bookings</button>
                     <button type="button" class="filter-chip" data-dash="rides">Posted Car Rides</button>
                 </div>
 
                 <div id="dashBookingsPane">
-                    <div id="bookingList"></div>
+                    <div id="bookingList" class="results-list"></div>
                 </div>
 
                 <div id="dashRidesPane" class="hidden">
-                    <div id="postedRidesList"></div>
+                    <div id="postedRidesList" class="results-list"></div>
                 </div>
             </section>
         </div>
 
     </main>
 
-    <footer>
-        <p>© Sai Travells | Bus Booking &amp; Car Ride Sharing</p>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 Sai Travells · Dholpur–Jaipur Express Bus &amp; Car Ride Sharing</p>
+            <span class="mono-sm">NH-21 Corridor · Daily Service</span>
+        </div>
     </footer>
 
 </body>
