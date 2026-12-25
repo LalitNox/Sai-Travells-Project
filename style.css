@@ -193,6 +193,7 @@ html[data-theme="emerald"] {
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -202,9 +203,22 @@ body {
     font-size: 14px;
     line-height: 1.5;
     min-height: 100vh;
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
     -webkit-font-smoothing: antialiased;
+}
+
+main,
+.view,
+.search-dock-grid > *,
+.rides-col,
+.booking-rail,
+.rail-card,
+.surface-card,
+.ride-card-left > div,
+.booking-item-info {
+    min-width: 0;
 }
 
 .material-symbols-outlined {
@@ -455,7 +469,7 @@ h3, .headline-sm {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    width: 264px;
+    width: min(264px, calc(100vw - 32px));
     background: var(--surface-container-lowest);
     color: var(--on-surface);
     border: 1px solid var(--outline-variant);
@@ -736,6 +750,8 @@ main {
 .stack-form input,
 .stack-form select {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 50px;
     padding: 12px 14px;
     border-radius: var(--radius-md);
@@ -1749,9 +1765,10 @@ main {
 
 .ticket-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
+    gap: 6px 12px;
 }
 
 .ticket-row span {
@@ -1763,6 +1780,7 @@ main {
     font-size: 14px;
     color: var(--on-surface);
     text-align: right;
+    word-break: break-word;
 }
 
 .ticket-row.total-row {
@@ -1948,26 +1966,61 @@ main {
 }
 
 /* =====================================
-   9. RESPONSIVE BREAKPOINTS
+   9. RESPONSIVE BREAKPOINTS (All Dimensions)
    ===================================== */
 
-@media (max-width: 1080px) {
+@media (min-width: 1081px) and (max-height: 820px) {
+    .booking-rail {
+        top: 78px;
+        max-height: calc(100vh - 94px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+
+    .bus-layout {
+        padding: 12px;
+    }
+
+    .seat-grid {
+        gap: 6px;
+    }
+
+    .seat {
+        height: 32px;
+    }
+}
+
+@media (max-width: 1180px) {
     .search-dock-grid {
-        grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+        grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
-    .field-date {
-        grid-column: 1 / 2;
+    .search-dock-grid .field-from {
+        grid-column: span 5;
     }
 
-    .field-seats {
-        grid-column: 2 / 4;
+    .search-dock-grid .field-swap {
+        grid-column: span 2;
     }
 
-    .field-cta {
-        grid-column: 1 / -1;
+    .search-dock-grid .field-to {
+        grid-column: span 5;
     }
 
+    .search-dock-grid .field-date {
+        grid-column: span 5;
+    }
+
+    .search-dock-grid .field-seats {
+        grid-column: span 3;
+    }
+
+    .search-dock-grid .field-cta {
+        grid-column: span 4;
+    }
+}
+
+@media (max-width: 1080px) {
     .workspace-grid,
     .post-grid {
         grid-template-columns: 1fr;
@@ -1975,20 +2028,31 @@ main {
 
     .booking-rail {
         position: static;
+        max-height: none;
+        overflow: visible;
     }
 }
 
 @media (max-width: 768px) {
     .header-inner {
         padding: 12px 16px;
+        gap: 10px;
     }
 
     .corridor-pill {
         display: none;
     }
 
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        padding-top: 10px;
+        border-top: 1px solid var(--outline-variant);
+    }
+
     .hero-inner {
-        padding: 36px 16px 80px;
+        padding: 34px 16px 76px;
     }
 
     .search-dock-wrap,
@@ -2003,14 +2067,19 @@ main {
     }
 
     .search-dock-grid {
-        grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
-        gap: 10px;
+        gap: 12px;
     }
 
-    .field-date,
-    .field-seats,
-    .field-cta {
-        grid-column: 1 / -1;
+    .search-dock-grid .field-date {
+        grid-column: span 7;
+    }
+
+    .search-dock-grid .field-seats {
+        grid-column: span 5;
+    }
+
+    .search-dock-grid .field-cta {
+        grid-column: span 12;
     }
 
     .route-grid {
@@ -2022,7 +2091,7 @@ main {
     }
 
     .stats {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .ticket-sub-actions,
@@ -2031,26 +2100,183 @@ main {
     }
 }
 
-@media (max-width: 520px) {
-    .search-dock-grid,
+@media (max-width: 540px) {
+    .main-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .nav-btn {
+        padding: 8px 6px;
+        font-size: 13px;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .hero-inner {
+        padding: 28px 16px 68px;
+        gap: 12px;
+    }
+
+    .hero p {
+        font-size: 14.5px;
+        line-height: 22px;
+    }
+
+    .mode-tabs {
+        width: 100%;
+        max-width: 380px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .mode-tab {
+        justify-content: center;
+        padding: 8px 6px;
+        font-size: 12.5px;
+        gap: 5px;
+    }
+
+    .mode-tab .material-symbols-outlined {
+        font-size: 16px;
+    }
+
+    .search-dock-wrap {
+        margin-top: -40px;
+    }
+
+    .search-dock {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+    }
+
+    .search-dock-grid .field-from,
+    .search-dock-grid .field-to {
+        grid-column: span 12;
+    }
+
+    .search-dock-grid .field-swap {
+        grid-column: span 12;
+        justify-content: flex-end;
+        margin: -6px 0;
+    }
+
+    .field-swap .swap {
+        width: 40px;
+        height: 40px;
+    }
+
     .route-grid {
         grid-template-columns: 1fr;
     }
 
-    .field-swap {
+    .route-grid .field-swap {
         justify-content: flex-end;
+        margin: -4px 0;
+    }
+
+    .ride-card {
+        padding: 16px;
     }
 
     .ride-card-top {
         flex-direction: column;
+        gap: 10px;
     }
 
     .ride-price-box {
         text-align: left;
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+    }
+
+    .ride-card-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .book-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rail-card,
+    .surface-card {
+        padding: 18px;
+        border-radius: var(--radius-lg);
+    }
+
+    .rail-head,
+    .rail-footer {
+        flex-wrap: wrap;
+    }
+
+    .rail-footer .primary-pill {
+        flex: 1 1 140px;
     }
 
     .booking-item {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .booking-item .danger-pill {
+        align-self: flex-start;
+    }
+
+    .footer-inner {
+        padding: 16px;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .logo-sub {
+        font-size: 11px;
+    }
+
+    .nav-btn {
+        font-size: 12px;
+        padding: 7px 4px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    .mode-tabs {
+        grid-template-columns: 1fr;
+        border-radius: var(--radius-lg);
+    }
+
+    .search-dock-grid .field-date,
+    .search-dock-grid .field-seats {
+        grid-column: span 12;
+    }
+
+    .bus-layout {
+        padding: 12px;
+    }
+
+    .seat-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 22px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .seat {
+        height: 34px;
+        font-size: 11.5px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
     }
 }
 
