@@ -1,4 +1,129 @@
 // =====================================
+// 0. LIVE THEME SWITCHER (5 Themes)
+// =====================================
+
+const themes = [
+    {
+        id: "midnight",
+        name: "Royal Midnight & Gold",
+        sub: "Luxury travel agency feel",
+        colors: ["#0f1c36", "#f59e0b", "#0d9488"]
+    },
+    {
+        id: "rajasthan",
+        name: "Rajasthan Sunset & Maroon",
+        sub: "Matches your logo & highway vibe",
+        colors: ["#420d1f", "#f97316", "#0f766e"]
+    },
+    {
+        id: "charcoal",
+        name: "Neo-Charcoal & Lime",
+        sub: "Bold Ola / Uber startup vibe",
+        colors: ["#111827", "#a3e635", "#4f46e5"]
+    },
+    {
+        id: "ocean",
+        name: "Ocean Teal & Cyan",
+        sub: "Fresh BlaBlaCar carpool style",
+        colors: ["#0b4f6c", "#00aff5", "#0284c7"]
+    },
+    {
+        id: "emerald",
+        name: "Emerald Eco & Graphite",
+        sub: "Calm modern green travel look",
+        colors: ["#064e3b", "#10b981", "#0d9488"]
+    }
+];
+
+function applyTheme(themeId) {
+    const valid = themes.some(t => t.id === themeId) ? themeId : "midnight";
+    document.documentElement.setAttribute("data-theme", valid);
+    localStorage.setItem("saiTheme", valid);
+    renderThemeOptions(valid);
+}
+
+function renderThemeOptions(activeId) {
+    const container = document.getElementById("themeOptionsList");
+    if (!container) return;
+    container.innerHTML = "";
+
+    themes.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `theme-option ${t.id === activeId ? "active" : ""}`;
+
+        const left = document.createElement("div");
+        left.className = "theme-opt-left";
+
+        const swatches = document.createElement("span");
+        swatches.className = "swatches";
+        t.colors.forEach(hex => {
+            const dot = document.createElement("i");
+            dot.style.background = hex;
+            swatches.appendChild(dot);
+        });
+
+        const textWrap = document.createElement("div");
+        const nameEl = document.createElement("div");
+        nameEl.className = "theme-opt-name";
+        nameEl.textContent = t.name;
+        const subEl = document.createElement("div");
+        subEl.className = "theme-opt-sub";
+        subEl.textContent = t.sub;
+        textWrap.appendChild(nameEl);
+        textWrap.appendChild(subEl);
+
+        left.appendChild(swatches);
+        left.appendChild(textWrap);
+        btn.appendChild(left);
+
+        if (t.id === activeId) {
+            const check = document.createElement("span");
+            check.className = "theme-check";
+            check.textContent = "✓";
+            btn.appendChild(check);
+        }
+
+        btn.addEventListener("click", () => {
+            applyTheme(t.id);
+            document.getElementById("themeWrap").classList.remove("open");
+            document.getElementById("themeToggleBtn").setAttribute("aria-expanded", "false");
+        });
+
+        container.appendChild(btn);
+    });
+}
+
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+const themeWrap = document.getElementById("themeWrap");
+
+if (themeToggleBtn && themeWrap) {
+    themeToggleBtn.addEventListener("click", event => {
+        event.stopPropagation();
+        const isOpen = themeWrap.classList.toggle("open");
+        themeToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", event => {
+        if (!themeWrap.contains(event.target)) {
+            themeWrap.classList.remove("open");
+            themeToggleBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            themeWrap.classList.remove("open");
+            themeToggleBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
+// Apply saved theme (or default Royal Midnight & Gold) on page load
+applyTheme(localStorage.getItem("saiTheme") || "midnight");
+
+
+// =====================================
 // 1. CONFIG & ROUTE DATA
 // =====================================
 
