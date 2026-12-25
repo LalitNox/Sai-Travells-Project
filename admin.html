@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Portal — Sai Travells</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo logo-link">
+                <img src="images/logo.png" alt="Sai Travells Crest Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-title">Sai Travells</span>
+                    <span class="logo-sub">Owner Operations Portal</span>
+                </div>
+            </a>
+
+            <div class="header-actions admin-header-actions">
+                <a href="index.html" class="outline-pill header-nav-link">
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                    <span>Public Site</span>
+                </a>
+
+                <button type="button" id="adminLogoutBtn" class="outline-pill hidden">
+                    <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+                    <span>Logout</span>
+                </button>
+
+                <div class="theme-wrap" id="themeWrap">
+                    <button type="button" class="theme-btn" id="themeToggleBtn" aria-expanded="false" aria-label="Change appearance theme" title="Appearance & Theme">
+                        <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                    </button>
+                    <div class="theme-menu" id="themeMenu" role="menu">
+                        <div class="theme-menu-title">Appearance &amp; Theme</div>
+                        <div id="themeOptionsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- ================================= -->
+        <!-- OWNER LOGIN GATE                  -->
+        <!-- ================================= -->
+        <section id="adminLoginSection" class="admin-login-wrap">
+            <div class="surface-card admin-login-card">
+                <div class="admin-lock-icon">
+                    <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+                </div>
+
+                <div class="admin-login-head">
+                    <span class="eyebrow-pill primary">RESTRICTED · OWNER ONLY</span>
+                    <h1>Owner Portal Sign In</h1>
+                    <p class="body-md muted">Sign in to view bookings, passenger contacts, and manage posted carpool rides.</p>
+                </div>
+
+                <form id="adminLoginForm" class="stack-form">
+                    <label class="input-group">
+                        <span class="field-label">Owner Email</span>
+                        <div class="input-icon-wrap">
+                            <span class="material-symbols-outlined input-lead-icon" aria-hidden="true">mail</span>
+                            <input type="email" id="ownerEmail" class="has-icon" placeholder="owner@saitravells.in" autocomplete="username" required>
+                        </div>
+                    </label>
+
+                    <label class="input-group">
+                        <span class="field-label">Password</span>
+                        <div class="input-icon-wrap">
+                            <span class="material-symbols-outlined input-lead-icon" aria-hidden="true">lock</span>
+                            <input type="password" id="ownerPassword" class="has-icon has-trail-btn" placeholder="Enter password" autocomplete="current-password" required>
+                            <button type="button" id="togglePassBtn" class="pass-toggle-btn" aria-label="Show or hide password">
+                                <span class="material-symbols-outlined" id="togglePassIcon" aria-hidden="true">visibility</span>
+                            </button>
+                        </div>
+                    </label>
+
+                    <p id="loginError" class="error hidden" role="alert"></p>
+
+                    <button type="submit" class="primary-pill full-width">
+                        <span class="material-symbols-outlined" aria-hidden="true">login</span>
+                        <span>Sign In to Dashboard</span>
+                    </button>
+                </form>
+
+                <div class="privacy-note admin-demo-hint">
+                    <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+                    <div>
+                        <strong>Demo Login:</strong> <code class="mono-sm">owner@saitravells.in</code> / <code class="mono-sm">sai1234</code>
+                        <br>
+                        <span class="muted">Ye abhi browser-side demo lock hai. Live launch mein Supabase Auth + RLS security lagegi taaki bina server login koi data na dekh sake.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- OWNER DASHBOARD (After Login)     -->
+        <!-- ================================= -->
+        <section id="adminDashboardSection" class="view-padded hidden">
+            <div class="surface-card">
+                <div class="results-header">
+                    <div>
+                        <span class="eyebrow-pill secondary">AUTHENTICATED · OWNER VIEW</span>
+                        <h2>Owner Dashboard</h2>
+                        <p class="body-md muted">Manage Sai Travells Express bus bookings &amp; shared car rides saved in this browser.</p>
+                    </div>
+                    <div class="admin-top-actions">
+                        <button type="button" id="resetDemoBtn" class="outline-pill">
+                            <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+                            <span>Reset Demo Rides</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Total Bookings</span>
+                        <strong id="bookingCount" class="mono-lg">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Seats Booked</span>
+                        <strong id="bookedCount" class="mono-lg">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Booking Value</span>
+                        <strong id="bookingValue" class="mono-lg secondary-text">₹0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="field-label mb-0">Shared Rides</span>
+                        <strong id="rideCount" class="mono-lg">0</strong>
+                    </div>
+                </div>
+
+                <div class="dash-tabs" role="group" aria-label="Dashboard sections">
+                    <button type="button" class="filter-chip active" data-dash="bookings">All Bookings</button>
+                    <button type="button" class="filter-chip" data-dash="rides">Posted Car Rides</button>
+                </div>
+
+                <div id="dashBookingsPane">
+                    <div id="bookingList" class="results-list"></div>
+                </div>
+
+                <div id="dashRidesPane" class="hidden">
+                    <div id="postedRidesList" class="results-list"></div>
+                </div>
+
+                <div class="privacy-note admin-bottom-note">
+                    <span class="material-symbols-outlined" aria-hidden="true">visibility_off</span>
+                    <span>Privacy Protection: Passenger &amp; driver mobile numbers are masked by default (<span class="mono-sm">98••••••10</span>). Click <strong>Show</strong> to view or use WhatsApp.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 Sai Travells · Owner Operations Portal</p>
+            <a href="index.html" class="footer-link mono-sm">← Back to Booking Site</a>
+        </div>
+    </footer>
+
+</body>
+</html>

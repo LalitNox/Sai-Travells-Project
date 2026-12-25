@@ -2326,3 +2326,214 @@ main {
         border: 1px solid #C5C5D3;
     }
 }
+
+/* =====================================
+   11. ADMIN PORTAL & PRIVACY UI
+   ===================================== */
+
+.logo-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header-nav-link {
+    text-decoration: none;
+}
+
+.admin-main {
+    min-height: calc(100vh - 150px);
+}
+
+.admin-header-actions {
+    gap: 10px;
+}
+
+.admin-login-wrap {
+    max-width: 480px;
+    margin: 48px auto;
+    padding: 0 20px;
+}
+
+.admin-login-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+}
+
+.admin-lock-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-lock-icon .material-symbols-outlined {
+    font-size: 30px;
+}
+
+.admin-login-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-login-head h1 {
+    font-family: var(--font-headline);
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--on-surface);
+}
+
+.has-trail-btn {
+    padding-right: 44px;
+}
+
+.pass-toggle-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-full);
+    border: none;
+    background: transparent;
+    color: var(--on-surface-variant);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.pass-toggle-btn:hover {
+    background: var(--surface-container-low);
+    color: var(--on-surface);
+}
+
+.privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: var(--radius-md);
+    background: var(--surface-container-low);
+    border: 1px solid var(--outline-variant);
+    color: var(--on-surface-variant);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.privacy-note .material-symbols-outlined {
+    font-size: 18px;
+    color: var(--secondary);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.privacy-note strong {
+    color: var(--on-surface);
+}
+
+.admin-demo-hint code {
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-container);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.admin-bottom-note {
+    margin-top: 20px;
+}
+
+.admin-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.small-action-pill {
+    padding: 8px 14px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.small-action-pill .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.masked-phone-row {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--on-surface-variant);
+}
+
+.reveal-btn {
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container-lowest);
+    color: var(--primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background var(--dur-state) var(--ease-state), border-color var(--dur-state) var(--ease-state);
+}
+
+.reveal-btn:hover {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    opacity: 0.82;
+    border-bottom: 1px dashed var(--outline-variant);
+    transition: color var(--dur-state) var(--ease-state), opacity var(--dur-state) var(--ease-state);
+}
+
+.footer-link:hover {
+    color: var(--primary);
+    opacity: 1;
+    border-bottom-color: var(--primary);
+}
+
+@media (max-width: 640px) {
+    .admin-login-wrap {
+        margin: 24px auto;
+    }
+
+    .admin-login-card {
+        padding: 22px;
+    }
+
+    .admin-item-actions {
+        width: 100%;
+    }
+}

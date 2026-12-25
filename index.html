@@ -28,7 +28,6 @@
             <nav class="main-nav" aria-label="Primary Navigation">
                 <button type="button" class="nav-btn active" data-view="searchView">Find Ride</button>
                 <button type="button" class="nav-btn" data-view="postRideView">Post Ride</button>
-                <button type="button" class="nav-btn" data-view="dashboardView">Owner Dashboard</button>
             </nav>
 
             <div class="header-actions">
@@ -271,6 +270,11 @@
                                 </div>
                             </label>
 
+                            <div class="privacy-note">
+                                <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+                                <span><strong>Privacy Note:</strong> Aapka naam aur number sirf ticket confirmation aur WhatsApp contact ke liye use hota hai.</span>
+                            </div>
+
                             <div class="input-group">
                                 <span class="field-label">Payment Method</span>
                                 <select id="payment" class="native-hidden">
@@ -480,63 +484,15 @@
             </div>
         </div>
 
-        <!-- ================================= -->
-        <!-- VIEW 3: OWNER DASHBOARD           -->
-        <!-- ================================= -->
-        <div id="dashboardView" class="view view-padded hidden">
-            <section class="surface-card">
-                <div class="results-header">
-                    <div>
-                        <span class="eyebrow-pill primary">OPERATIONS · LOCAL DEMO</span>
-                        <h2>Owner Dashboard</h2>
-                        <p class="body-md muted">Local demo — data is saved on this browser (Supabase/Firebase ready later).</p>
-                    </div>
-                    <button type="button" id="resetDemoBtn" class="outline-pill">
-                        <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
-                        <span>Reset Demo Rides</span>
-                    </button>
-                </div>
-
-                <div class="stats">
-                    <div class="stat-card">
-                        <span class="field-label mb-0">Total Bookings</span>
-                        <strong id="bookingCount" class="mono-lg">0</strong>
-                    </div>
-                    <div class="stat-card">
-                        <span class="field-label mb-0">Seats Booked</span>
-                        <strong id="bookedCount" class="mono-lg">0</strong>
-                    </div>
-                    <div class="stat-card">
-                        <span class="field-label mb-0">Booking Value</span>
-                        <strong id="bookingValue" class="mono-lg secondary-text">₹0</strong>
-                    </div>
-                    <div class="stat-card">
-                        <span class="field-label mb-0">Shared Rides</span>
-                        <strong id="rideCount" class="mono-lg">0</strong>
-                    </div>
-                </div>
-
-                <div class="dash-tabs" role="group" aria-label="Dashboard sections">
-                    <button type="button" class="filter-chip active" data-dash="bookings">All Bookings</button>
-                    <button type="button" class="filter-chip" data-dash="rides">Posted Car Rides</button>
-                </div>
-
-                <div id="dashBookingsPane">
-                    <div id="bookingList" class="results-list"></div>
-                </div>
-
-                <div id="dashRidesPane" class="hidden">
-                    <div id="postedRidesList" class="results-list"></div>
-                </div>
-            </section>
-        </div>
-
     </main>
 
     <footer class="site-footer">
         <div class="footer-inner">
             <p>© 2026 Sai Travells · Dholpur–Jaipur Express Bus &amp; Car Ride Sharing</p>
-            <span class="mono-sm">NH-21 Corridor · Daily Service</span>
+            <div class="footer-right">
+                <span class="mono-sm">NH-21 Corridor · Daily Service</span>
+                <a href="admin.html" class="footer-link mono-sm">Owner Login</a>
+            </div>
         </div>
     </footer>
 

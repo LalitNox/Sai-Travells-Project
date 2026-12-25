@@ -290,8 +290,11 @@ if (!Array.isArray(sharedRides)) {
 // =====================================
 
 function switchView(viewId) {
+    const target = $(viewId);
+    if (!target) return;
+
     document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
-    $(viewId).classList.remove("hidden");
+    target.classList.remove("hidden");
 
     const hero = $("heroSection");
     if (hero) {
@@ -301,10 +304,6 @@ function switchView(viewId) {
     document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewId);
     });
-
-    if (viewId === "dashboardView") {
-        renderDashboard();
-    }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1345,160 +1344,10 @@ $("postRideForm").addEventListener("submit", event => {
 
 
 // =====================================
-// 12. OWNER DASHBOARD
-// =====================================
-
-document.querySelectorAll(".dash-tabs .filter-chip").forEach(tab => {
-    tab.addEventListener("click", () => {
-        const target = tab.dataset.dash;
-        document.querySelectorAll(".dash-tabs .filter-chip").forEach(t => {
-            t.classList.toggle("active", t === tab);
-        });
-        $("dashBookingsPane").classList.toggle("hidden", target !== "bookings");
-        $("dashRidesPane").classList.toggle("hidden", target !== "rides");
-    });
-});
-
-$("resetDemoBtn").addEventListener("click", () => {
-    sharedRides = buildDefaultRides();
-    saveSharedRides();
-    renderDashboard();
-    if (currentSearch) renderResults();
-});
-
-function renderDashboard() {
-    $("bookingCount").textContent = bookings.length;
-
-    const totalSeats = bookings.reduce(
-        (sum, b) => sum + (b.seatCount || (b.seats ? b.seats.length : 0)),
-        0
-    );
-    const totalValue = bookings.reduce((sum, b) => sum + Number(b.total || 0), 0);
-
-    $("bookedCount").textContent = totalSeats;
-    $("bookingValue").textContent = `₹${totalValue}`;
-    $("rideCount").textContent = sharedRides.length;
-
-    const bookingList = $("bookingList");
-    bookingList.innerHTML = "";
-
-    if (bookings.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        addText(empty, "No bookings recorded yet.", "h3");
-        addText(empty, "Book a bus seat or shared car ride from Find Ride to see it here.", "p", "body-md muted");
-        bookingList.appendChild(empty);
-    } else {
-        [...bookings].reverse().forEach(b => {
-            const isBus = !b.type || b.type === "bus";
-            const item = document.createElement("div");
-            item.className = `booking-item ${isBus ? "bus" : "car"}`;
-
-            const left = document.createElement("div");
-            left.className = "booking-item-left";
-
-            const iconBox = document.createElement("div");
-            iconBox.className = `ride-icon-box ${isBus ? "bus" : "car"}`;
-            iconBox.appendChild(makeIcon(isBus ? "directions_bus" : "directions_car"));
-            left.appendChild(iconBox);
-
-            const info = document.createElement("div");
-            info.className = "booking-item-info";
-
-            const row = document.createElement("div");
-            row.className = "ride-title-row";
-            addText(row, b.name, "h3");
-            addText(row, isBus ? "Express Bus" : "Car Pool", "span", `type-badge ${isBus ? "bus" : "car"}`);
-            addText(row, b.id, "span", "mono-sm muted");
-            info.appendChild(row);
-
-            addText(info, `${b.from} → ${b.to} · ${b.date}`, "p");
-            addText(info, `Mobile: ${b.mobile} · ₹${b.total} (${b.paymentStatus})`, "p");
-            if (isBus && b.seats) {
-                addText(info, `Seats: ${b.seats.map(n => String(n).padStart(2, "0")).join(", ")}`, "p", "mono-sm");
-            } else {
-                addText(info, `Driver: ${b.driverName || "N/A"} · ${b.seatCount} seat(s)`, "p");
-            }
-
-            left.appendChild(info);
-
-            const cancelBtn = document.createElement("button");
-            cancelBtn.type = "button";
-            cancelBtn.className = "danger-pill";
-            cancelBtn.textContent = "Cancel";
-            cancelBtn.addEventListener("click", () => {
-                bookings = bookings.filter(entry => entry.id !== b.id);
-                saveBookings();
-                renderDashboard();
-                if (currentSearch) {
-                    renderResults();
-                    renderBusSeats();
-                }
-            });
-
-            item.appendChild(left);
-            item.appendChild(cancelBtn);
-            bookingList.appendChild(item);
-        });
-    }
-
-    const ridesList = $("postedRidesList");
-    ridesList.innerHTML = "";
-
-    if (sharedRides.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        addText(empty, "No shared car rides posted.", "h3");
-        addText(empty, "Post a ride or click Reset Demo Rides above.", "p", "body-md muted");
-        ridesList.appendChild(empty);
-    } else {
-        sharedRides.forEach(ride => {
-            const booked = getCarSeatsBooked(ride.id);
-            const leftSeats = Math.max(0, ride.totalSeats - booked);
-
-            const item = document.createElement("div");
-            item.className = "booking-item car";
-
-            const left = document.createElement("div");
-            left.className = "booking-item-left";
-
-            const iconBox = document.createElement("div");
-            iconBox.className = "ride-icon-box car";
-            iconBox.appendChild(makeIcon("directions_car"));
-            left.appendChild(iconBox);
-
-            const info = document.createElement("div");
-            info.className = "booking-item-info";
-            addText(info, `${ride.driverName} · ${ride.carModel} (${ride.ac})`, "h3");
-            addText(info, `${ride.from} → ${ride.to} · ${ride.date} at ${formatTime12h(ride.time)}`, "p");
-            addText(info, `₹${ride.price}/seat · ${leftSeats}/${ride.totalSeats} seats left · Phone: ${ride.driverMobile}`, "p");
-
-            left.appendChild(info);
-
-            const delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "danger-pill";
-            delBtn.textContent = "Delete";
-            delBtn.addEventListener("click", () => {
-                sharedRides = sharedRides.filter(r => r.id !== ride.id);
-                saveSharedRides();
-                renderDashboard();
-                if (currentSearch) renderResults();
-            });
-
-            item.appendChild(left);
-            item.appendChild(delBtn);
-            ridesList.appendChild(item);
-        });
-    }
-}
-
-
-// =====================================
-// 13. INITIAL BOOTSTRAP
+// 12. INITIAL BOOTSTRAP
+// (Owner Dashboard lives in admin.html)
 // =====================================
 
 (function bootstrapWorkspace() {
     resetSearch();
-    renderDashboard();
 })();
